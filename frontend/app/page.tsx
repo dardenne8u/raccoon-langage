@@ -1,8 +1,11 @@
 import React from "react";
-
+import ContentSections from "./ui/home/ContentSections";
+import HeroSections from "./ui/home/HeroSections";
 export default function Home() {
   return (
-    <main className="flex w-full h-screen flex-col items-center p-5">
+    <main className="flex w-full h-full flex-col items-center">
+      <HeroSections/>
+      <ContentSections/>
     </main>
   );
 }
