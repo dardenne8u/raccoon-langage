@@ -1,7 +1,5 @@
 import type { Config } from "tailwindcss";
 
-
-
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,18 +8,18 @@ const config: Config = {
   ],
   theme: {
     colors: {
-      'pink': '#f72585ff',
-      'fandango': '#b5179eff',
-      'grape': '#7209b7ff',
-      'federal-blue': '#03045Eff',
-      'resolution-blue': '#02248Aff',
-      'cobalt-blue': '#0044B6ff',
-      'tang-blue': '#0056C7ff',
-      'celtic-blue': '#0067D8ff',
-      'united-nations-blue': '#4893E4ff',
-      'jordy-blue': '#90BEEFff',
-      'uranian-blue': '#ADCFF4ff',
-      'columbia-blue': '#C9DFF8ff',
+      pink: "#f72585ff",
+      fandango: "#b5179eff",
+      grape: "#7209b7ff", //secondary
+      "federal-blue": "#03045Eff",
+      "resolution-blue": "#02248Aff",
+      "cobalt-blue": "#0044B6ff", //primary
+      "tang-blue": "#0056C7ff",
+      "celtic-blue": "#0067D8ff",
+      "united-nations-blue": "#4893E4ff",
+      "jordy-blue": "#90BEEFff",
+      "uranian-blue": "#ADCFF4ff",//accent
+      "columbia-blue": "#C9DFF8ff",
     },
     extend: {
       backgroundImage: {
@@ -33,7 +31,16 @@ const config: Config = {
   },
   plugins: [require("daisyui")],
   daisyui: {
-    themes: false, // false: only light + dark | true: all themes | array: specific themes like this ["light", "dark", "cupcake"]
+    themes: [
+      {
+        mytheme: {
+          primary: "#0044B6ff",
+          secondary: "#7209b7ff",
+          accent: "#90BEEFff",
+          "base-100": "#ffffff",
+        },
+      },
+    ],
     darkTheme: "light", // name of one of the included themes for dark mode
     base: true, // applies background color and foreground color for root element by default
     styled: true, // include daisyUI colors and design decisions for all components
