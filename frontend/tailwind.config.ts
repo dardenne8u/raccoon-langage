@@ -13,10 +13,10 @@ const config: Config = {
       grape: "#7209b7ff", //secondary
       "federal-blue": "#03045Eff",
       "resolution-blue": "#02248Aff",
-      "cobalt-blue": "#0044B6ff", //primary
+      "cobalt-blue": "#0044B6ff", 
       "tang-blue": "#0056C7ff",
       "celtic-blue": "#0067D8ff",
-      "united-nations-blue": "#4893E4ff",
+      "united-nations-blue": "#4893E4ff",//primary
       "jordy-blue": "#90BEEFff",
       "uranian-blue": "#ADCFF4ff",//accent
       "columbia-blue": "#C9DFF8ff",
@@ -34,9 +34,9 @@ const config: Config = {
     themes: [
       {
         mytheme: {
-          primary: "#0044B6ff",
+          primary: "#4893E4ff",
           secondary: "#7209b7ff",
-          accent: "#90BEEFff",
+          accent: "#C9DFF8ff",
           "base-100": "#ffffff",
         },
       },

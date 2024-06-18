@@ -1,6 +1,6 @@
 export default function Example() {
   return (
-    <div className="navbar bg-accent">
+    <div className="navbar bg-primary border-b-2">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
