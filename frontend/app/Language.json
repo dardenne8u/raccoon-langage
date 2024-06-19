@@ -1,0 +1,32 @@
+{
+    "Language": [
+        {
+            "Title":"Type",
+            "Description":"Nice Type!",
+            "Code":
+                {
+                    "Text":"int (64 bits, signed)\n bigint (64 bits, signed)\n unt (64 bits, unsigned)\n bigunt (64 bits, unsigned)\n bool (true, false)\n float (32 bits)\n double (64 bits)\n char (8 bits, unsigned)\n Array_name[0, 1 , 2, ...] array \n string = char[]"
+
+                }
+        },
+        {
+            "Title":"Variable",
+            "Description":"Nice Variable!",
+            "Code":
+                {
+                    "Text":"var a:int = 2;\n const b:int = 2;\n static var a:int = 2;\n static const b:int =2;\n"               
+                }
+        },
+        {
+            "Title":"Function",
+            "Description":"Nice Function!",
+            "Code":
+                {
+                    "Text":"var a:int = 2;\n const b:int = 2;\n static var a:int = 2;\n static const b:int =2;\n"               
+                }
+        }
+    
+    
+    ]
+    
+}
