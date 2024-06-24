@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 interface TitleWithCode {
   title: string;
@@ -8,6 +9,7 @@ interface TitleWithCode {
 
 export default function MarkdownConverter() {
   const [titlesWithCode, setTitlesWithCode] = useState<TitleWithCode[]>([]);
+  const [copied, setCopied] = useState<{ [key: number]: boolean }>({});
 
   useEffect(() => {
     fetch("Design.md")
@@ -33,14 +35,30 @@ export default function MarkdownConverter() {
       .catch((error) => console.error("Error fetching markdown:", error));
   }, []);
 
+  const handleCopy = (index: number) => {
+    setCopied({ ...copied, [index]: true });
+    setTimeout(() => {
+      setCopied({ ...copied, [index]: false });
+    }, 2000);
+  };
+
   return (
     <div>
-      <h2>Titres de niveau 2 avec exemples de code :</h2><br/>
       <ul>
         {titlesWithCode.map((item, index) => (
           <li key={index}>
-            <p id={item.title} className="text-xl	font-bold	">{item.title}</p>
-            <pre className=" p-2 bg-neutral-200 "><code>{item.code}</code></pre><br/>
+            <div className="flex items-center space-x-4">
+              <p className="flex-1 text-xl font-bold">{item.title}</p>
+              <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
+                <button className="btn btn-ghost drawer-button">Copy</button>
+              </CopyToClipboard>
+            </div>
+            <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
+              <pre className="p-2 bg-neutral-200 rounded-xl cursor-pointer">
+                <code>{item.code}</code>
+              </pre>
+            </CopyToClipboard>
+            {copied[index] ? <p className="text-primary">Copied.</p> : null}
           </li>
         ))}
       </ul>
