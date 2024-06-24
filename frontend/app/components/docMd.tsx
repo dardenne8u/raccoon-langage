@@ -54,7 +54,7 @@ export default function MarkdownConverter() {
               </CopyToClipboard>
             </div>
             <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
-              <pre className="p-2 bg-neutral-200 rounded-xl cursor-pointer">
+              <pre className="p-2 bg-neutral-200 rounded-xl cursor-pointer mb-4">
                 <code>{item.code}</code>
               </pre>
             </CopyToClipboard>

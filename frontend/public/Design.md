@@ -26,6 +26,31 @@ static var a:int = 2;
 static const b:int =2;
 ```
 
+## Opération mathématique
+
+```
++ Addition
+- soustraction
+/ division
+* multiplication
+^ puissance
+% modulo
+// division euclidienne
+
++=
+-=
+/=
+*=
+```
+
+## Logique
+
+```
+&& ET
+|| OU
+! NOT
+```
+
 ## Fonction
 
 ```
@@ -69,6 +94,23 @@ for ( a in b ) {
 }
 ```
 
+## Switch
+
+```
+switch(variable:type) {
+	valeur_rechercher => {
+			...
+			return
+		}
+	valeur_rechercher => {
+		...
+		return
+		}
+	default => 0 // ça return directement 0
+}
+```
+
+
 ## Commentaire
 
 ```
@@ -86,45 +128,4 @@ Un bloc de commentaire au dessus d'un fonction -> Description de la fonction
 @return
 @example
 */
-```
-
-## Opération mathématique
-
-```
-+ Addition
-- soustraction
-/ division
-* multiplication
-^ puissance
-% modulo
-// division euclidienne
-
-+=
--=
-/=
-*=
-```
-
-## Logique
-
-```sql
-&& ET
-|| OU
-! NOT
-```
-
-## Switch
-
-```
-switch(variable:type) {
-	valeur_rechercher => {
-			...
-			return
-		}
-	valeur_rechercher => {
-		...
-		return
-		}
-	default => 0 // ça return directement 0
-}
 ```
