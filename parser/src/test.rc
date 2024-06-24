@@ -1,0 +1,10 @@
+class Test {
+    var ma_variable:int;
+
+    f ma_fonction(x1:int, x2:bool): int {
+        while (true) {
+            print("bit//e");
+        }
+        return 0;
+    }
+}
