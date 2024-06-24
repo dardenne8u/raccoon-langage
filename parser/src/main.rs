@@ -1,8 +1,38 @@
-use std::fs;
-use trees::{tr, Tree};
 
-#[derive(Debug)]
-enum Token {
+/*fn tokens_to_ast(tokens : Vec<Token>) {
+
+    for token in tokens {
+         match token {
+            Token::Identifiers(state) => {
+
+            },
+            Token::Keywords(state) => {
+                Ok(())
+            },
+            Token::Operators(state) => {
+                Ok(())
+            },
+            Token::Separators(state) => {
+                Ok(())
+            },
+            _ => {
+
+            }
+        };
+
+    }
+}*/
+
+
+
+use crate::comment_remover::CommentRemover;
+use std::fs;
+use crate::tokenizer::Tokenizer;
+
+mod comment_remover;
+mod tokenizer;
+
+/*enum Token {
     Keywords(String),
     Identifiers(String),
     Operators(String),
@@ -32,85 +62,6 @@ const AVAILABLE_KEYWORDS: [&str; 16] = [
     "bool", "float", "double",
     "char"
 ];
-
-
-fn get_file_content(file_name: &str) -> String {
-    let content = fs::read_to_string(file_name).expect("File not read");
-    content
-}
-
-enum Statement {
-    Start,
-    Slash,
-    SingleLineComment,
-    MultiLineComment,
-    Star,
-    InString,
-    AntiSlashString
-}
-
-fn remove_comment_from_content(content: String) -> String {
-    let mut state = Statement::Start;
-    let mut formatted = String::new();
-    for char in content.split("") {
-        match state {
-            Statement::Start => match char {
-                "/" => {
-                    state = Statement::Slash;
-                }
-                "\"" => {
-                    state = Statement::InString;
-                    formatted.push_str(char);
-                }
-                _ => {
-                    formatted.push_str(char);
-                }
-            },
-            Statement::Slash => match char {
-                "/" => {
-                    state = Statement::SingleLineComment;
-                }
-                "*" => {
-                    state = Statement::MultiLineComment;
-                }
-                _ => {
-                    state = Statement::Start;
-                    formatted.push_str("/");
-                    formatted.push_str(char);
-                }
-            },
-            Statement::SingleLineComment => match char {
-                "\n" => state = Statement::Start,
-                _ => {}
-            },
-            Statement::MultiLineComment => match char {
-                "*" => state = Statement::Star,
-                _ => {}
-            },
-            Statement::Star => match char {
-                "/" => state = Statement::Start,
-                "*" => {}
-                &_ => state = Statement::MultiLineComment
-            },
-            Statement::InString => match char {
-                "\"" => {
-                    state = Statement::Start;
-                    formatted.push_str(char);
-                },
-                "\\" => {
-                    state = Statement::AntiSlashString;
-                    formatted.push_str(char);
-                }
-                &_ => formatted.push_str(char),
-            },
-            Statement::AntiSlashString => {
-                state = Statement::InString;
-                formatted.push_str(char);
-            }
-        }
-    }
-    formatted
-}
 
 fn contents_to_tokens(content: String) -> Vec<Token> {
     let mut tokens : Vec<Token> = Vec::new();
@@ -157,40 +108,17 @@ fn contents_to_tokens(content: String) -> Vec<Token> {
     }
     tokens
 }
-
-/*fn tokens_to_ast(tokens : Vec<Token>) {
-
-    for token in tokens {
-         match token {
-            Token::Identifiers(state) => {
-
-            },
-            Token::Keywords(state) => {
-                Ok(())
-            },
-            Token::Operators(state) => {
-                Ok(())
-            },
-            Token::Separators(state) => {
-                Ok(())
-            },
-            _ => {
-
-            }
-        };
-
-    }
-}*/
-
-
-fn main() {
-    let mut content = get_file_content("./src/test.rc");
-    content = remove_comment_from_content(content);
-
-    println!("{content}");
-    let tokens = contents_to_tokens(content);
-    println!("{:?}", tokens);
-
-    let tree = Tree::<i32>::from_tuple((0, (1,(5,6,7),3), (2,3,4)));
-    println!("{}", tree.iter().count());
+*/
+fn get_file_content(file_name: &str) -> String {
+    let content = fs::read_to_string(file_name).expect("File not read");
+    content
 }
+fn main() {
+    let remover : CommentRemover = CommentRemover::new();
+    let content = get_file_content("./src/test.rc");
+    let result = remover.remove_comments(content);
+    let tokenizer = Tokenizer::new(result);
+    let result = tokenizer.tokenize();
+    println!("{:?}", result);
+}
+
