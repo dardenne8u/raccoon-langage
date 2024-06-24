@@ -4,7 +4,11 @@ fn main() {
     //extract_comments_from_file
     //parse_comment
     //generate_html_documentation
-    extract_comments::extract_comments();
+    let filepath = "./src/comment.rc";
+    let result = extract_comments::get_file_content(filepath);
+    let commentaire = extract_comments::parse_comment(result);
+
+    println!("{}", commentaire);
 }
 
 
