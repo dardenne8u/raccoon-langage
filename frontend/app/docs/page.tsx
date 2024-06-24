@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import MarkdownConverter from "../components/docMd";
 
 export default function Docs() {
   return (
@@ -8,6 +9,7 @@ export default function Docs() {
         <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
         <div className="drawer-content flex flex-col items-start justify-center">
           {/* Page content here */}
+          <MarkdownConverter />
           <label htmlFor="my-drawer-2" className="btn btn-ghost  drawer-button lg:hidden">{'>'} Menu</label>
         </div>
         <div className="drawer-side">
