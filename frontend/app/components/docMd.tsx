@@ -48,7 +48,7 @@ export default function MarkdownConverter() {
         {titlesWithCode.map((item, index) => (
           <li key={index}>
             <div className="flex items-center space-x-4">
-              <p className="flex-1 text-xl font-bold">{item.title}</p>
+              <p id={item.title} className="flex-1 text-xl font-bold">{item.title}</p>
               <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
                 <button className="btn btn-ghost drawer-button">Copy</button>
               </CopyToClipboard>
