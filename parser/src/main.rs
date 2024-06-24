@@ -1,5 +1,5 @@
 use std::fs;
-use trees::tr;
+use trees::{tr, Tree};
 
 #[derive(Debug)]
 enum Token {
@@ -7,6 +7,7 @@ enum Token {
     Identifiers(String),
     Operators(String),
     Separators(String),
+    Bite(String)
 }
 
 const AVAILABLE_OPERATORS: [&str; 11] = [
@@ -157,17 +158,39 @@ fn contents_to_tokens(content: String) -> Vec<Token> {
     tokens
 }
 
-fn tokens_to_ast(tokens : Vec<Token>) {
+/*fn tokens_to_ast(tokens : Vec<Token>) {
 
-}
+    for token in tokens {
+         match token {
+            Token::Identifiers(state) => {
+
+            },
+            Token::Keywords(state) => {
+                Ok(())
+            },
+            Token::Operators(state) => {
+                Ok(())
+            },
+            Token::Separators(state) => {
+                Ok(())
+            },
+            _ => {
+
+            }
+        };
+
+    }
+}*/
+
 
 fn main() {
     let mut content = get_file_content("./src/test.rc");
     content = remove_comment_from_content(content);
+
+    println!("{content}");
     let tokens = contents_to_tokens(content);
     println!("{:?}", tokens);
 
-
-    let tree = tr(0) /(tr(1)/tr(2)/tr(3)) /( tr(4)/tr(5)/tr(6)/tr(7) );
-    println!("{}", tree)
+    let tree = Tree::<i32>::from_tuple((0, (1,(5,6,7),3), (2,3,4)));
+    println!("{}", tree.iter().count());
 }
