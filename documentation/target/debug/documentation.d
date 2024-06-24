@@ -1,0 +1,1 @@
+C:\Users\lucas\Bureau\Epitech\Project\ Year\ End\T-YEP-600-STG_2\documentation\target\debug\documentation.exe: C:\Users\lucas\Bureau\Epitech\Project\ Year\ End\T-YEP-600-STG_2\documentation\src\main.rs
