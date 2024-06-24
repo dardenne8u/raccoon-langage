@@ -13,14 +13,12 @@ export default function MarkdownConverter() {
     fetch("Design.md")
       .then((response) => response.text())
       .then((text) => {
-        const titlesRegex = /## (.*)/g;
-        const codeRegex = /```([\s\S]*?)```/g; 
-
         let titlesMatch;
         let codeMatch;
-
-        const titlesWithCode: TitleWithCode[] = [];
         let lastTitle = "";
+        const titlesRegex = /## (.*)/g;
+        const codeRegex = /```([\s\S]*?)```/g; 
+        const titlesWithCode: TitleWithCode[] = [];
 
         while ((titlesMatch = titlesRegex.exec(text)) !== null) {
           lastTitle = titlesMatch[1].trim();
@@ -37,12 +35,12 @@ export default function MarkdownConverter() {
 
   return (
     <div>
-      <h2>Titres de niveau 2 avec exemples de code :</h2>
+      <h2>Titres de niveau 2 avec exemples de code :</h2><br/>
       <ul>
         {titlesWithCode.map((item, index) => (
           <li key={index}>
-            <h3>{item.title}</h3>
-            <pre><code>{item.code}</code></pre>
+            <p className="text-xl	font-bold	">{item.title}</p>
+            <pre className=" p-2 bg-neutral-200 "><code>{item.code}</code></pre><br/>
           </li>
         ))}
       </ul>
