@@ -1,14 +1,55 @@
+"use client";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import MarkdownConverter from "../components/docMd";
 
 export default function Docs() {
+  const [titles, setTitles] = useState<{ id: string, title: string }[]>([]);
+
+  // Récupérer tous les <p> avec un id et les mettre dans la sidebar
+  function titleSideBar() {
+    const paragraphs = document.querySelectorAll("p[id]");
+    const titlesArray = Array.from(paragraphs).map(paragraph => {
+      const element = paragraph as HTMLElement;
+      return {
+        id: element.id,
+        title: element.innerText
+      };
+    });
+    setTitles(titlesArray);
+  }
+
+  useEffect(() => {
+    titleSideBar();
+  }, []);
+
+  useEffect(() => {
+    // Observer pour détecter les changements dans le DOM
+    const observer = new MutationObserver(() => {
+      titleSideBar();
+    });
+    const config = { childList: true, subtree: true };
+
+    // Observer le contenu principal pour les changements
+    const mainContent = document.querySelector(".drawer-content");
+    if (mainContent) {
+      observer.observe(mainContent, config);
+    }
+
+    // Nettoyer l'observer à la fin
+    return () => {
+      if (mainContent) {
+        observer.disconnect();
+      }
+    };
+  }, []);
+
   return (
     <main className="flex w-full h-100% flex-col items-center ">
       <div className="border-b-2 border-b-neutral-300 drawer lg:drawer-open">
         <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
         <div className="drawer-content flex flex-col items-start justify-center">
-          <label htmlFor="my-drawer-2" className="btn btn-ghost  drawer-button lg:hidden">{'>'} Menu</label>
+          <label htmlFor="my-drawer-2" className="btn btn-ghost drawer-button lg:hidden">{'>'} Menu</label>
           <div className="self-center">
             <MarkdownConverter />
           </div>
@@ -16,31 +57,17 @@ export default function Docs() {
         <div className="drawer-side">
           <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label> 
           <ul className="menu p-4 w-60 min-h-full bg-neutral-100 text-base-content">
-            {/* Sidebar content here */}
-            <li><Link href="" className="font-bold pt-4">Sidebar Item 1</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-
-            <li><Link href="" className="font-bold pt-4">Sidebar Item 1</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-
-            <li><Link href="" className="font-bold pt-4">Sidebar Item 1</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>
-            <li><Link href="" className="pl-6">Sidebar Item 2</Link></li>          
+            {/* Contenu de la sidebar */}
+            {titles.map((title, index) => (
+              <li key={index}>
+                <Link href={`#${title.id}`} className="pl-6">
+                  {title.title}
+                </Link>
+              </li>
+            ))}
           </ul>        
         </div>
       </div>
     </main>
   );
 }
-

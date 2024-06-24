@@ -39,7 +39,7 @@ export default function MarkdownConverter() {
       <ul>
         {titlesWithCode.map((item, index) => (
           <li key={index}>
-            <p className="text-xl	font-bold	">{item.title}</p>
+            <p id={item.title} className="text-xl	font-bold	">{item.title}</p>
             <pre className=" p-2 bg-neutral-200 "><code>{item.code}</code></pre><br/>
           </li>
         ))}

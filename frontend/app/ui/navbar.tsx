@@ -25,7 +25,7 @@ function classNames(...classes: any[]) {
 
 export default function NavBar() {
   return (
-    <Disclosure as="nav" className="bg-gray-800 border-b-2 border-b-neutral-300">
+    <Disclosure as="nav" className="bg-gray-800 border-b-2 border-b-primary">
       {({ open }) => (
         <>
           <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
