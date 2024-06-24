@@ -1,10 +1,10 @@
-mod comment;
+mod extract_comments;
 
 fn main() {
     //extract_comments_from_file
     //parse_comment
     //generate_html_documentation
-    comment::comment();
+    extract_comments::extract_comments();
 }
 
 
