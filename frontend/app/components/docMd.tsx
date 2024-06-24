@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { CopyToClipboard } from "react-copy-to-clipboard";
 
 interface TitleWithCode {
   title: string;
@@ -19,14 +19,17 @@ export default function MarkdownConverter() {
         let codeMatch;
         let lastTitle = "";
         const titlesRegex = /## (.*)/g;
-        const codeRegex = /```([\s\S]*?)```/g; 
+        const codeRegex = /```([\s\S]*?)```/g;
         const titlesWithCode: TitleWithCode[] = [];
 
         while ((titlesMatch = titlesRegex.exec(text)) !== null) {
           lastTitle = titlesMatch[1].trim();
           codeMatch = codeRegex.exec(text);
           if (codeMatch) {
-            titlesWithCode.push({ title: lastTitle, code: codeMatch[1].trim() });
+            titlesWithCode.push({
+              title: lastTitle,
+              code: codeMatch[1].trim(),
+            });
           }
         }
 
@@ -43,18 +46,23 @@ export default function MarkdownConverter() {
   };
 
   return (
-    <div>
+    <div className="mb-4 mt-4">
       <ul>
         {titlesWithCode.map((item, index) => (
           <li key={index}>
             <div className="flex items-center space-x-4">
-              <p id={item.title} className="flex-1 text-xl font-bold">{item.title}</p>
-              <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
+              <p id={item.title} className="flex-1 text-xl font-bold">
+                {item.title}
+              </p>
+              <CopyToClipboard
+                text={item.code}
+                onCopy={() => handleCopy(index)}
+              >
                 <button className="btn btn-ghost drawer-button">Copy</button>
               </CopyToClipboard>
             </div>
             <CopyToClipboard text={item.code} onCopy={() => handleCopy(index)}>
-              <pre className="p-2 bg-neutral-200 rounded-xl cursor-pointer mb-4">
+              <pre className="p-2 bg-neutral-200 rounded-xl cursor-pointer">
                 <code>{item.code}</code>
               </pre>
             </CopyToClipboard>

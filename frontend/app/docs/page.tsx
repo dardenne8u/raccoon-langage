@@ -4,16 +4,16 @@ import React, { useEffect, useState } from "react";
 import MarkdownConverter from "../components/docMd";
 
 export default function Docs() {
-  const [titles, setTitles] = useState<{ id: string, title: string }[]>([]);
+  const [titles, setTitles] = useState<{ id: string; title: string }[]>([]);
 
   // Récupérer tous les <p> avec un id et les mettre dans la sidebar
   function titleSideBar() {
     const paragraphs = document.querySelectorAll("p[id]");
-    const titlesArray = Array.from(paragraphs).map(paragraph => {
+    const titlesArray = Array.from(paragraphs).map((paragraph) => {
       const element = paragraph as HTMLElement;
       return {
         id: element.id,
-        title: element.innerText
+        title: element.innerText,
       };
     });
     setTitles(titlesArray);
@@ -49,13 +49,22 @@ export default function Docs() {
       <div className="border-b-2 border-b-neutral-300 drawer lg:drawer-open">
         <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
         <div className="drawer-content flex flex-col items-start justify-center">
-          <label htmlFor="my-drawer-2" className="btn btn-ghost drawer-button lg:hidden">{'>'} Menu</label>
+          <label
+            htmlFor="my-drawer-2"
+            className="btn btn-ghost drawer-button lg:hidden"
+          >
+            {">"} Menu
+          </label>
           <div className="self-center">
             <MarkdownConverter />
           </div>
         </div>
         <div className="drawer-side">
-          <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label> 
+          <label
+            htmlFor="my-drawer-2"
+            aria-label="close sidebar"
+            className="drawer-overlay"
+          ></label>
           <ul className="menu p-4 w-60 min-h-full bg-neutral-100 text-base-content">
             {/* Contenu de la sidebar */}
             {titles.map((title, index) => (
@@ -65,7 +74,7 @@ export default function Docs() {
                 </Link>
               </li>
             ))}
-          </ul>        
+          </ul>
         </div>
       </div>
     </main>

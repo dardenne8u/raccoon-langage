@@ -3,9 +3,9 @@
 ## Type
 
 ```
-int (64 bits, signé)
+int (32 bits, signé)
 bigint (64 bits, signé)
-unt (64 bits, non signé)
+unt (32 bits, non signé)
 bigunt (64 bits, non signé)
 bool (true, false)
 float (32 bits)
