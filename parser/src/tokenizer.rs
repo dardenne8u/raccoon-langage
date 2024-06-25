@@ -4,7 +4,8 @@ pub enum Token {
     Keywords(String),
     Identifiers(String),
     Operators(String),
-    Separators(String)
+    Separators(String),
+    None
 }
 
 const OPERATORS: [&str; 11] = [
