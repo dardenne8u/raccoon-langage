@@ -115,7 +115,6 @@ impl CommentRemover {
                 Statement::AntiSlashString => self.anti_slash_string_process(char),
                 Statement::MultiLineComment => self.multi_line_process(char),
                 Statement::SingleLineComment => self.single_line_process(char),
-                _ => panic!("Statement not recognized!")
             }
         }
 
