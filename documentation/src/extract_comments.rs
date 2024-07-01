@@ -4,17 +4,14 @@ use std::fs;
 enum Statement {
     Start,
     Slash,
-    Star,
     MultiLineComment,
     EndMultiLineComment,
-    CheckIsAFonction,
-    Space,
 }
 
-pub fn parse_comment(content: String) -> String {
+pub fn parse_comment(content: String) -> Vec<String> {
     let mut statement = Statement::Start;
-    let mut comment = String::new();
-    let mut temp_comment = String::new();
+    let mut comments = Vec::new();
+    let mut current_comment = String::new();
 
     for character in content.chars() {
         match statement {
@@ -26,115 +23,154 @@ pub fn parse_comment(content: String) -> String {
             Statement::Slash => {
                 if character == '*' {
                     statement = Statement::MultiLineComment;
-                    temp_comment.clear(); // Clear temporary comment storage
+                    current_comment.clear();
                 } else {
                     statement = Statement::Start;
                 }
             }
             Statement::MultiLineComment => {
                 if character == '*' {
-                    statement = Statement::Star;
-                }
-                temp_comment.push(character);
-            }
-            Statement::Star => {
-                if character == '/' {
                     statement = Statement::EndMultiLineComment;
-                    temp_comment.pop(); // Remove the last '*' from temp_comment
                 } else {
-                    statement = Statement::MultiLineComment;
-                    temp_comment.push(character);
+                    current_comment.push(character);
                 }
             }
             Statement::EndMultiLineComment => {
-                if character == '\n' {
-                    statement = Statement::CheckIsAFonction;
-                } else {
-                    statement = Statement::EndMultiLineComment;
-                }
-            }
-            Statement::CheckIsAFonction => {
-                if character == 'f' {
-                    statement = Statement::Space;
-                } else if character == ' ' {
-                    statement = Statement::Start; // Reset if it's not a function
-                }
-            }
-            Statement::Space => {
-                if character == ' ' {
-                    comment.push_str(&temp_comment); // Append temp_comment to the final comment
+                if character == '/' {
                     statement = Statement::Start;
+                    comments.push(current_comment.trim().to_string());
+                    current_comment.clear();
                 } else {
-                    statement = Statement::Start;
+                    current_comment.push('*');
+                    current_comment.push(character);
+                    statement = Statement::MultiLineComment;
                 }
-            }
-            _ => {
-                statement = Statement::Start;
             }
         }
     }
-    comment
+    comments
 }
 
 pub fn get_file_content(file_name: &str) -> String {
-    let content = fs::read_to_string(file_name).expect("File not read");
-    content
+    fs::read_to_string(file_name).expect("File not read")
 }
+
+const TAG :[&str;4 ] = ["@name","@param", "@return", "@example"];
 
 #[derive(Debug)]
 enum StatementJson {
     Start,
-    CheckTag,
-    ReadValue,
 }
 
-pub fn generate_json(content: String) -> String {
-    let mut json = String::new();
-    let mut statement = StatementJson::Start;
-    let mut temp_line = String::new();
+pub fn generate_json(comments: Vec<String>) -> String {
+    let mut json = String::from("[\n");
 
-    for character in content.chars() {
-        match statement {
-            StatementJson::Start => {
-                if character == '@' {
-                    statement = StatementJson::CheckTag;
-                }
-            }
-            StatementJson::CheckTag => {
-                if character.is_alphabetic() {
-                    temp_line.push(character);
-                } else {
-                    if temp_line == "name" {
-                        json.push_str("{\n");
-                        json.push_str("\"name\": \"");
-                        statement = StatementJson::ReadValue;
-                    } else if temp_line == "param" {
-                        json.push_str("\"param\": \"");
-                        statement = StatementJson::ReadValue;
-                    } else if temp_line == "return" {
-                        json.push_str("\"return\": \"");
-                        statement = StatementJson::ReadValue;
-                    } else if temp_line == "example" {
-                        json.push_str("\"example\": \"");
-                        statement = StatementJson::ReadValue;
-                    } else {
-                        statement = StatementJson::Start;
+    for (index, comment) in comments.iter().enumerate() {
+        let mut comment_json = String::from("  {\n");
+        let _statement = StatementJson::Start;
+        let mut current_content = String::new();
+        let mut tag = String::new();
+        let mut first = true;
+
+        for line in comment.lines() {
+            let trimmed_line = line.trim();
+            if trimmed_line.starts_with('@') {
+                if trimmed_line.contains(TAG[0]) {
+                    if !tag.is_empty() && !current_content.is_empty() {
+                        if !first {
+                            comment_json.push_str(",\n");
+                        }
+                        first = false;
+                        comment_json.push_str(&format!(
+                            "    \"{}\": \"{}\"",
+                            tag,
+                            current_content.trim().replace('\"', "\\\"")
+                        ));
                     }
-                    temp_line.clear();
                 }
-            }
-            StatementJson::ReadValue => {
-                if character == '\n' {
-                    json.push_str(temp_line.trim());
-                    json.push_str("\",\n");
-                    temp_line.clear();
-                    statement = StatementJson::Start;
-                } else {
-                    temp_line.push(character);
+                else if trimmed_line.contains(TAG[1]) {
+                    if !tag.is_empty() && !current_content.is_empty() {
+                        if !first {
+                            comment_json.push_str(",\n");
+                        }
+                        first = false;
+                        comment_json.push_str(&format!(
+                            "    \"{}\": \"{}\"",
+                            tag,
+                            current_content.trim().replace('\"', "\\\"")
+                        ));
+                    }
                 }
+                else if trimmed_line.contains(TAG[2]) {
+                    if !tag.is_empty() && !current_content.is_empty() {
+                        if !first {
+                            comment_json.push_str(",\n");
+                        }
+                        first = false;
+                        comment_json.push_str(&format!(
+                            "    \"{}\": \"{}\"",
+                            tag,
+                            current_content.trim().replace('\"', "\\\"")
+                        ));
+                    }
+                }
+                else if trimmed_line.contains(TAG[3]) {
+                    if !tag.is_empty() && !current_content.is_empty() {
+                        if !first {
+                            comment_json.push_str(",\n");
+                        }
+                        first = false;
+                        comment_json.push_str(&format!(
+                            "    \"{}\": \"{}\"",
+                            tag,
+                            current_content.trim().replace('\"', "\\\"")
+                        ));
+                    }
+                }else {
+                    continue;
+                }
+
+                // if !tag.is_empty() && !current_content.is_empty() {
+                //     if !first {
+                //         comment_json.push_str(",\n");
+                //     }
+                //     first = false;
+                //     comment_json.push_str(&format!(
+                //         "    \"{}\": \"{}\"",
+                //         tag,
+                //         current_content.trim().replace('\"', "\\\"")
+                //     ));
+                // }
+                let parts: Vec<&str> = trimmed_line[1..].splitn(2, ' ').collect();
+                tag = parts[0].to_string();
+                current_content = parts.get(1).unwrap_or(&"").to_string();
+            } else {
+                if !current_content.is_empty() {
+                    current_content.push('\n');
+                }
+                current_content.push_str(trimmed_line);
             }
         }
+
+        if !tag.is_empty() && !current_content.is_empty() {
+            if !first {
+                comment_json.push_str(",\n");
+            }
+            comment_json.push_str(&format!(
+                "    \"{}\": \"{}\"",
+                tag,
+                current_content.trim().replace('\"', "\\\"")
+            ));
+        }
+
+        comment_json.push_str("\n  }");
+        json.push_str(&comment_json);
+
+        if index < comments.len() - 1 {
+            json.push_str(",\n");
+        }
     }
-    json.push_str("}\n"); // Close the JSON object
+
+    json.push_str("\n]");
     json
 }
