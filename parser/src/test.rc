@@ -2,7 +2,7 @@ class Test {
     var ma_variable:int;
 
     // salut à toi
-    f ma_fonction(x1:int, x2:bool): int {
+    f ma_fonction(x1:int , x2:bool): int {
         while (true) {
             print("bi\"t//e");
         }

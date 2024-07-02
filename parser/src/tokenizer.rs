@@ -1,34 +1,35 @@
-
+use regex::Regex;
 #[derive(Debug)]
 pub enum Token {
     Keywords(String),
     Identifiers(String),
     Operators(String),
     Separators(String),
+    Value(String),
     None
 }
 
-const OPERATORS: [&str; 11] = [
+const OPERATORS: [&str; 11] =[
     "+", "-", "*",
     "^", "/", "//",
     "%", "&&", "||",
     "!", "="
 ];
 
-const SEPARATORS: [&str; 11] = [
-    ",",";","{"
-    ,"}","(",")"
-    ,"[","]", "\"",
-    "'", ":"
-];
-
-const KEYWORDS: [&str; 16] = [
+const KEYWORDS: [&str; 16] =[
     "for", "while", "if",
     "class", "f", "var",
     "const", "static", "int",
     "bigint", "unt", "bigunt",
     "bool", "float", "double",
     "char"
+];
+
+const SEPARATORS: [&str; 11] =[
+    ",",";","{"
+    ,"}","(",")"
+    ,"[","]", "\"",
+    "'", ":"
 ];
 
 pub struct Tokenizer {
@@ -64,8 +65,15 @@ impl Tokenizer {
 
     fn check_buffer(mut self) -> Self {
         if self.buffer != "" {
-            self.tokens.push(Token::Identifiers(self.buffer));
-            self.buffer = String::new();
+
+            if KEYWORDS.contains(&self.buffer.as_str()) {
+                self.tokens.push(Token::Keywords(self.buffer));
+                self.buffer = String::new();
+            }
+            else {
+                self.tokens.push(Token::Identifiers(self.buffer));
+                self.buffer = String::new();
+            }
         }
         self
     }
@@ -98,24 +106,55 @@ impl Tokenizer {
         self
     }
 
+    pub fn check_value(mut self, char: &str) -> Self {
+        let mut tests: Vec<bool> = Vec::new();
+        tests.push(Regex::new(r"^[0-9]+.?[0-9]*").unwrap().is_match(self.buffer.as_str()));
+        tests.push(Regex::new(r#"^".*"$"#).unwrap().is_match(self.buffer.as_str()));
+
+        if tests.iter().any(|&test| test) {
+            self.check_valide = true;
+            self.tokens.push(Token::Value(self.buffer));
+            self.buffer = String::new();
+        } else {
+            self.check_valide = false;
+        }
+        self
+    }
+
     pub fn tokenize(mut self) -> Vec<Token> {
         let content = self.content.clone();
+        let mut in_string = false;
+        let mut anti_slash = false;
+
         for char in content.split("") {
-            self = self.check_keywords(char);
-            if self.check_valide { continue; }
-            self.check_valide = false;
+            if !anti_slash && char == "\"" {
+                in_string = !in_string;
+            }
 
-            self = self.check_operators(char);
-            if self.check_valide { continue; }
-            self.check_valide = false;
+            if in_string && char == "\\" {
+                anti_slash = true;
+            } else {
+                anti_slash = false;
+            }
 
-            self = self.check_separators(char);
-            if self.check_valide { continue; }
-            self.check_valide = false;
 
-            self = self.check_identifier(char);
+            self = self.check_value(char);
             if self.check_valide { continue; }
-            self.check_valide = false;
+
+            if !in_string && char != "\"" {
+                self = self.check_operators(char);
+                if self.check_valide { continue; }
+
+                self = self.check_separators(char);
+                if self.check_valide { continue; }
+
+                self = self.check_keywords(char);
+                if self.check_valide { continue; }
+
+                self = self.check_identifier(char);
+                if self.check_valide { continue; }
+            }
+
 
             self.buffer.push_str(char);
             self.buffer = String::from(self.buffer.trim());
