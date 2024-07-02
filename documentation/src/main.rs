@@ -8,6 +8,6 @@ fn main() {
     let parsed_comments = parse_comment(file_content);
     let json_output = generate_json(parsed_comments);
     
-    let mut file = File::create("../../frontend/public/comments.json").expect("Failed to create file");
+    let mut file = File::create("../frontend/public/comments.json").expect("Failed to create file");
     file.write_all(json_output.as_bytes()).expect("Failed to write to file");
 }
