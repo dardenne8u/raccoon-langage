@@ -6,10 +6,10 @@ export default function Footer() {
       <aside>
         <Image
           className="h-8 w-auto"
-          src="/assets/Raccoon-Face-Logo.png"
+          src="/assets/raccoon.png"
           alt="Your Company"
-          width={32}
-          height={32}
+          width={2500}
+          height={2500}
         />
         <p className="font-bold">
           Raccoon <br />

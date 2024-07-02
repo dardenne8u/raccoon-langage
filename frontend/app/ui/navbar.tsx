@@ -17,6 +17,8 @@ const navigation = [
   { name: "Home", href: "/", current: true },
   { name: "Docs", href: "/docs", current: false },
   { name: "Start", href: "/start", current: false },
+  { name: "MyDocs", href: "/myDocs", current: false },
+
 ];
 
 function classNames(...classes: any[]) {
@@ -46,10 +48,10 @@ export default function NavBar() {
                 <div className="flex flex-shrink-0 items-center ">
                   <Image
                     className="h-8 w-auto"
-                    src="/assets/Raccoon-Face-Logo.png"
+                    src="/assets/raccoon.png"
                     alt="Your Company"
-                    width={32}
-                    height={32}
+                    width={2500}
+                    height={2500}
                   />
                 </div>
                 <div className="hidden sm:ml-6 sm:block">
