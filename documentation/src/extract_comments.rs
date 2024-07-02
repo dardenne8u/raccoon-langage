@@ -130,17 +130,7 @@ pub fn generate_json(comments: Vec<String>) -> String {
                     continue;
                 }
 
-                // if !tag.is_empty() && !current_content.is_empty() {
-                //     if !first {
-                //         comment_json.push_str(",\n");
-                //     }
-                //     first = false;
-                //     comment_json.push_str(&format!(
-                //         "    \"{}\": \"{}\"",
-                //         tag,
-                //         current_content.trim().replace('\"', "\\\"")
-                //     ));
-                // }
+              
                 let parts: Vec<&str> = trimmed_line[1..].splitn(2, ' ').collect();
                 tag = parts[0].to_string();
                 current_content = parts.get(1).unwrap_or(&"").to_string();
