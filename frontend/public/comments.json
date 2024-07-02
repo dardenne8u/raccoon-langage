@@ -1,0 +1,14 @@
+[
+  {
+    "name": "1",
+    "return": "String",
+    "param": ["hel*lo"],
+    "example": "BlaBla"
+  },
+  {
+    "name": "2",
+    "param": ["int : 1er chiffre","int : 2eme chiffre"],
+    "return": "Somme des 2 int",
+    "example": "pub fn add (int: i32, int2: i32) -> i32 {let result = int + int2;return result as i32;}"
+  }
+]
