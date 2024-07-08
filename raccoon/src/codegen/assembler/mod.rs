@@ -87,9 +87,7 @@ pub fn hello_world(a: &mut CodeAssembler) -> Result<Asm, IcedError> {
     let mut start = a.create_label();
     let mut data = a.create_label();
     let mut hello = a.create_label();
-    let mut zizi = a.create_label();
     let mut hello_sym = Symbol::new("hello", "data");
-    let mut zizi_sym = Symbol::new("zizi", "data");
 
     a.set_label(&mut start)?;
     a.mov(eax, 1)?;
@@ -97,12 +95,6 @@ pub fn hello_world(a: &mut CodeAssembler) -> Result<Asm, IcedError> {
     hello_sym.add_pos(a);
     a.mov(esi, 0)?;
     a.mov(edx, 15)?;
-    a.syscall()?;
-    a.mov(eax, 1)?;
-    a.mov(edi, 1)?;
-    zizi_sym.add_pos(a);
-    a.mov(esi, 0)?;
-    a.mov(edx, 10)?;
     a.syscall()?;
     a.mov(eax, 1)?;
     a.mov(edi, 1)?;
@@ -118,12 +110,9 @@ pub fn hello_world(a: &mut CodeAssembler) -> Result<Asm, IcedError> {
     a.zero_bytes()?;
     a.set_label(&mut hello)?;
     a.db("Hello, World !\n".as_bytes())?;
-    a.set_label(&mut zizi)?;
-    a.db("gros zizi\n".as_bytes())?;
 
     let mut asm = Asm::new(a, &start, &data);
     asm.add_symbol(&hello, hello_sym);
-    asm.add_symbol(&zizi, zizi_sym);
     //println!("{:?}", asm);
     //println!("{:?}", asm.instructions[10]);
 
