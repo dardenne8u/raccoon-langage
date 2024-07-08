@@ -1,5 +1,4 @@
 import React from "react";
-import GenerateDocs from "../components/generateDocs";
 
 export default function Start() {
   return (

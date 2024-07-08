@@ -54,19 +54,24 @@ static const b:int =2;
 ## Fonction
 
 ```
-f variable_name(variable:type, variable2:type2):type_retour{...}
+f variable_name(variable:type, variable2:type2):type_retour{
+	...
+}
 
 optionnel :
-static f variable_name(variable:type, variable2:type2):type_retour{...}
+static f variable_name(variable:type, variable2:type2):type_retour{
+	...
+}
 ```
-
 
 ## Class
 
 ```
 class className {
 	var variable:type;
-	f variable_name(variable:type, variable2:type2):type_retour{...}
+	f variable_name(variable:type, variable2:type2):type_retour{
+		...
+	}
 }
 ```
 
@@ -109,7 +114,6 @@ switch(variable:type) {
 	default => 0 // ça return directement 0
 }
 ```
-
 
 ## Commentaire
 

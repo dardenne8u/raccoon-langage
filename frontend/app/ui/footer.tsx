@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 export default function Footer() {
   return (
-    <footer className="footer footer-center p-10 bg-primary text-primary-content">
+    <footer className="footer footer-center pt-10 bg-primary text-primary-content">
       <aside>
         <Image
           className="h-8 w-auto"

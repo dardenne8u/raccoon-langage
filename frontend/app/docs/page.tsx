@@ -66,10 +66,9 @@ export default function Docs() {
             className="drawer-overlay"
           ></label>
           <ul className="menu p-4 w-60 min-h-full bg-neutral-100 text-base-content">
-            {/* Contenu de la sidebar */}
             {titles.map((title, index) => (
               <li key={index}>
-                <Link href={`#${title.id}`} className="pl-6">
+                <Link href={`#${title.id}`} className="pl-6 hover:bg-uranian-blue active:bg-secondary focus:outline-none focus:ring ">
                   {title.title}
                 </Link>
               </li>
