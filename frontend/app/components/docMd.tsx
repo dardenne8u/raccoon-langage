@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
+import localFont from 'next/font/local'
+const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
 
 interface TitleWithCode {
   title: string;
@@ -51,9 +53,12 @@ export default function MarkdownConverter() {
         {titlesWithCode.map((item, index) => (
           <li key={index}>
             <div className="flex items-center space-x-4">
-              <p id={item.title} className="flex-1 text-xl font-bold">
-                {item.title}
-              </p>
+              <div className="flex-1 text-xl font-bold py-4">
+                <p id={item.title} className={Aquire.className}>
+                  {item.title}
+                </p>
+              </div>
+             
               <CopyToClipboard
                 text={item.code}
                 onCopy={() => handleCopy(index)}
@@ -66,7 +71,6 @@ export default function MarkdownConverter() {
                 <code>{item.code}</code>
               </pre>
             </CopyToClipboard>
-            {copied[index] ? <p className="text-primary">Copied.</p> : null}
           </li>
         ))}
       </ul>

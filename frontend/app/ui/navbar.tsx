@@ -6,7 +6,9 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import localFont from 'next/font/local'
+const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
 
 const navigation = [
   { name: "Home", href: "/", current: true },
@@ -64,7 +66,7 @@ export default function NavBar() {
                           )}
                           aria-current={item.current ? "page" : undefined}
                         >
-                          {item.name}
+                          <p className={Aquire.className}>{item.name}</p>
                         </span>
                       </Link>
                     ))}
