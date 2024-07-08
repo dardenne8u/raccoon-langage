@@ -1,15 +1,10 @@
 "use client";
-
+import Link from "next/link";
 import Image from "next/image";
 import {
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-  Transition,
 } from "@headlessui/react";
 import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import localFont from 'next/font/local'
@@ -19,17 +14,19 @@ const navigation = [
   { name: "Home", href: "/", current: true },
   { name: "Docs", href: "/docs", current: false },
   { name: "Start", href: "/start", current: false },
-  { name: "MyDocs", href: "/myDocs", current: false },
-
+  { name: "myDocs", href: "/myDocs", current: false },
 ];
 
 function classNames(...classes: any[]) {
-  return classes.filter(Boolean).join(" ");
+  return classes.filter(Boolean).join("");
 }
 
 export default function NavBar() {
   return (
-    <Disclosure as="nav" className="bg-gray-800 border-b-2 border-b-primary">
+    <Disclosure
+      as="nav"
+      className="bg-gray-800 border-b-2 border-b-primary z-0"
+    >
       {({ open }) => (
         <>
           <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
@@ -59,19 +56,19 @@ export default function NavBar() {
                 <div className="hidden sm:ml-6 sm:block">
                   <div className="flex space-x-4">
                     {navigation.map((item) => (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        className={classNames(
-                          item.current
-                            ? "bg-gray-900 text-white"
-                            : "text-gray-300 hover:bg-gray-700 hover:text-white",
-                          "rounded-md px-3 py-2 text-sm font-medium"
-                        )}
-                        aria-current={item.current ? "page" : undefined}
-                      >
-                        <p className={Aquire.className}>{item.name}</p>
-                      </a>
+                      <Link key={item.name} href={item.href} passHref>
+                        <span
+                          className={classNames(
+                            item.current
+                              ? "bg-gray-900 text-white"
+                              : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                            "rounded-md px-3 py-2 text-sm font-medium"
+                          )}
+                          aria-current={item.current ? "page" : undefined}
+                        >
+                          <p className={Aquire.className}>{item.name}</p>
+                        </span>
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -82,20 +79,20 @@ export default function NavBar() {
           <DisclosurePanel className="sm:hidden">
             <div className="space-y-1 px-2 pb-3 pt-2">
               {navigation.map((item) => (
-                <DisclosureButton
-                  key={item.name}
-                  as="a"
-                  href={item.href}
-                  className={classNames(
-                    item.current
-                      ? "bg-gray-900 text-white"
-                      : "text-gray-300 hover:bg-gray-700 hover:text-white",
-                    "block rounded-md px-3 py-2 text-base font-medium"
-                  )}
-                  aria-current={item.current ? "page" : undefined}
-                >
-                  {item.name}
-                </DisclosureButton>
+                <Link key={item.name} href={item.href} passHref>
+                  <DisclosureButton
+                    as="a"
+                    className={classNames(
+                      item.current
+                        ? "bg-gray-900 text-white"
+                        : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                      "block rounded-md px-3 py-2 text-base font-medium"
+                    )}
+                    aria-current={item.current ? "page" : undefined}
+                  >
+                    {item.name}
+                  </DisclosureButton>
+                </Link>
               ))}
             </div>
           </DisclosurePanel>
