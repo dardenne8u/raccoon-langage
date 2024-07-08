@@ -1,0 +1,12 @@
+[package]
+name = "lsp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde_json = "1.0.117"
+tower-lsp = "0.20.0"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1.40"
+tracing-subscriber = "0.3.18"
+regex = "1.10.5"
