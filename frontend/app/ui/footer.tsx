@@ -1,5 +1,10 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import localFont from 'next/font/local'
+const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
+
 export default function Footer() {
   return (
     <footer className="footer footer-center p-10 bg-primary text-primary-content">
@@ -11,10 +16,10 @@ export default function Footer() {
           width={2500}
           height={2500}
         />
-        <p className="font-bold">
-          Raccoon <br />
-          Providing reliable tech since 2024
-        </p>
+        <div className="font-bold ">
+          <p className={Aquire.className}>Raccoon</p>
+          <p>Providing reliable tech since 2024</p>
+        </div>
         <p>Copyright © 2024 - All right reserved</p>
       </aside>
       <nav>

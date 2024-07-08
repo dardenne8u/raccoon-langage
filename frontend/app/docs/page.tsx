@@ -1,7 +1,10 @@
 "use client";
+
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import MarkdownConverter from "../components/docMd";
+import localFont from 'next/font/local'
+const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
 
 export default function Docs() {
   const [titles, setTitles] = useState<{ id: string; title: string }[]>([]);
@@ -53,7 +56,7 @@ export default function Docs() {
             htmlFor="my-drawer-2"
             className="btn btn-ghost drawer-button lg:hidden"
           >
-            {">"} Menu
+            {">"} <p className={Aquire.className}>Menu</p>
           </label>
           <div className="self-center">
             <MarkdownConverter />
@@ -68,8 +71,8 @@ export default function Docs() {
           <ul className="menu p-4 w-60 min-h-full bg-neutral-100 text-base-content">
             {/* Contenu de la sidebar */}
             {titles.map((title, index) => (
-              <li key={index}>
-                <Link href={`#${title.id}`} className="pl-6">
+              <li key={index}  className={Aquire.className}>
+                <Link href={`#${title.id}`} className="pl-6 pb-4">
                   {title.title}
                 </Link>
               </li>
