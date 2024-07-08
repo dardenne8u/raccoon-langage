@@ -1,8 +1,8 @@
 use clap::Parser;
+use codegen::assembler::*;
+use codegen::elf::*;
+use codegen::linker::*;
 use iced_x86::code_asm::CodeAssembler;
-use raccoon::codegen::assembler::*;
-use raccoon::codegen::elf::*;
-use raccoon::codegen::linker::*;
 use std::fs;
 
 #[derive(Debug, Parser)]

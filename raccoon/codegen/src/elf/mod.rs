@@ -1,5 +1,5 @@
-use crate::codegen::assembler::Asm;
-use crate::codegen::linker::LinkOpts;
+use super::assembler::Asm;
+use super::linker::LinkOpts;
 use object::write::elf::{FileHeader, ProgramHeader, Writer};
 use object::Endianness;
 

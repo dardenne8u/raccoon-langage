@@ -1,4 +1,4 @@
-use crate::codegen::{assembler::Asm, elf::Elf};
+use super::{assembler::Asm, elf::Elf};
 
 pub struct LinkOpts {
     pub base_addr: u64,
