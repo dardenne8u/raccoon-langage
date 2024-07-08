@@ -1,8 +1,11 @@
+mod semantic_checker;
+mod tokenizer;
+mod comment_remover;
+
+
 use crate::comment_remover::CommentRemover;
 use std::fs;
 use crate::tokenizer::{Token, Tokenizer};
-mod comment_remover;
-mod tokenizer;
 
 fn get_file_content(file_name: &str) -> String {
     let content = fs::read_to_string(file_name).expect("File not read");
