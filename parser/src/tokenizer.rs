@@ -109,7 +109,7 @@ impl Tokenizer {
     pub fn check_value(mut self, char: &str) -> Self {
         let mut tests: Vec<bool> = Vec::new();
         tests.push(Regex::new(r"^[0-9]+.?[0-9]*").unwrap().is_match(self.buffer.as_str()));
-        tests.push(Regex::new(r#"^".*"$"#).unwrap().is_match(self.buffer.as_str()));
+        tests.push(Regex::new(r#""((?:\\.|[^"\\])*)""#).unwrap().is_match(self.buffer.as_str()));
 
         if tests.iter().any(|&test| test) {
             self.check_valide = true;
