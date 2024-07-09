@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "codegen",
+    "parser",
+    "lsp",
+    "documentation"
+]
