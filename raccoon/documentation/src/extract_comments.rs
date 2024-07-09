@@ -64,7 +64,7 @@ pub fn generate_json(comments: Vec<String>) -> String {
     let mut json: String = String::from("[\n");
 
     // tag for the comments
-    let tags: Vec<&str> = vec!["@name", "@param", "@return", "@example"];
+    let tags: Vec<&str> = vec!["@name", "@param", "@return", "@example", "@desc"];
 
     // Iterate over each comment with its index.
     for (index, comment) in comments.iter().enumerate() {
@@ -94,6 +94,8 @@ pub fn generate_json(comments: Vec<String>) -> String {
             } else {
                 // If the line doesn't start with a tag, it not part of the tag content except tag example
                 if tag == "@example" {
+                    current_content.push_str(trimmed_line);
+                } else if tag == "@desc" {
                     current_content.push_str(trimmed_line);
                 } else {
                     current_content.push_str(" ");
