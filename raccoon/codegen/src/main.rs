@@ -19,7 +19,7 @@ fn main() {
 
     let mut a = CodeAssembler::new(64).unwrap();
     let link_opts = LinkOpts {
-        base_addr: 0x1000000,
+        base_addr: 0x400000,
         alignment: 0x1000,
     };
 
