@@ -1,5 +1,5 @@
+use super::super::utils::ToBytes;
 use super::*;
-use crate::codegen::utils::ToBytes;
 
 #[test]
 fn hello_world_asm() {
