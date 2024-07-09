@@ -35,13 +35,11 @@ export default function HeroSections() {
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
               <p className={Aquire.className}>
                 {" "}
-                Data to enrich your online business
+                Unleash the Power of Simplicity and Flexibility
               </p>
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-              Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui
-              lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat
-              fugiat aliqua.
+            Raccoon is a cutting-edge programming language designed to make your coding experience more efficient, enjoyable, and powerful. Whether you're a seasoned developer or just starting out, Raccoon offers the tools and features you need to bring your ideas to life.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <a
