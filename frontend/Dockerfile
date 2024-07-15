@@ -1,6 +1,6 @@
 FROM alpine:latest
 
-WORKDIR /app
+WORKDIR /app/frontend
 
 RUN apk add --no-cache nodejs npm
 
