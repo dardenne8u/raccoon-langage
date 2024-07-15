@@ -1,33 +1,80 @@
 "use client";
 
-import React from "react";
-import comments from "../../public/comments.json";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import GetComments from "../components/getComments";
 import localFont from 'next/font/local'
-const Aquire = localFont({ src: '../../public/fonts/AquireBold.woff2' });
+const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
 
-export default function myDocs() {
+export default function MyDocs() {
+  const [titles, setTitles] = useState<{ id: string; title: string }[]>([]);
+
+  // Récupérer tous les <p> avec un id et les mettre dans la sidebar
+  function titleSideBar() {
+    const paragraphs = document.querySelectorAll("p[id]");
+    const titlesArray = Array.from(paragraphs).map((paragraph) => {
+      const element = paragraph as HTMLElement;
+      return {
+        id: element.id,
+        title: element.innerText,
+      };
+    });
+    setTitles(titlesArray);
+  }
+
+  useEffect(() => {
+    titleSideBar();
+  }, []);
+
+  useEffect(() => {
+    // Observer pour détecter les changements dans le DOM
+    const observer = new MutationObserver(() => {
+      titleSideBar();
+    });
+    const config = { childList: true, subtree: true };
+
+    // Observer le contenu principal pour les changements
+    const mainContent = document.querySelector(".drawer-content");
+    if (mainContent) {
+      observer.observe(mainContent, config);
+    }
+
+    // Nettoyer l'observer à la fin
+    return () => {
+      if (mainContent) {
+        observer.disconnect();
+      }
+    };
+  }, []);
 
   return (
-    <main className="flex w-full h-screen flex-col p-5">
-      <div className="flex flex-col items-center text-xl p-5">
-        <p className={Aquire.className}>Welcome to the auto generate documentation.</p>
-        <p className="text-lg">Here you can see each function in the project.</p>
-      </div>
-
-
-
-      {comments.map((comment, index) => (
-        <div className="flex flex-col p-5" key={index}>
-          <p className="font-bold pb-3"> Function : {comment.name}</p>
-          {comment.param.map((param, index) =>(
-            <p key={index}>Parameter : {param}</p>
-          ))}
-          <p>Return : {comment.return}</p>
-          <p>Example : </p>
-          <code className="pl-4">{comment.example}</code>
+    <main className="flex w-full h-100% flex-col items-center ">
+      <div className="border-b-2 border-b-neutral-300 drawer lg:drawer-open">
+        <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
+        <div className="drawer-content flex flex-col items-start justify-center">
+          <label htmlFor="my-drawer-2" className="btn btn-ghost drawer-button lg:hidden">
+            {">"} <p className={Aquire.className}>Menu</p>
+          </label>
+          <div className="flex flex-row self-center text-center font-bold text-3xl m-6">
+            <p className={Aquire.className}>The Raccoon documentation</p>
+          </div>
+          <div className="self-center">
+            <GetComments/>
+          </div>
         </div>
-      ))}
-
+        <div className="drawer-side">
+          <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"/>
+          <ul className="menu p-4 w-60 min-h-full bg-neutral-100 text-base-content">
+            {titles.map((title, index) => (
+              <li key={index} className={Aquire.className}>
+                <Link href={`#${title.id}`} className="pl-6 pb-4">
+                  {title.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </main>
   );
 }
