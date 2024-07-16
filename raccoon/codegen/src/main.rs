@@ -15,6 +15,9 @@ struct Args {
     #[arg(long = "exp", default_value_t = false)]
     experimental: bool,
 
+    #[arg(long = "v2", default_value_t = false)]
+    v2: bool,
+
     file: String,
 }
 
@@ -23,6 +26,9 @@ fn main() {
 
     if args.experimental == false {
         nasm_assemble(&args.file, &args.output);
+    } else if args.v2 == true {
+        let obj = ElfObject::new().unwrap();
+        fs::write(&args.file, obj.buf).unwrap();
     } else {
         let mut a = CodeAssembler::new(64).unwrap();
         let link_opts = LinkOpts {
