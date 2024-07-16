@@ -9,12 +9,24 @@ use std::path::Path;
 @return Return the HTML generated from the JSON.
 @param json_input The JSON input.
 */
-pub fn generate_html_from_json(json_input: &str, nb_file: usize) -> Result<String, Box<dyn Error>> {
+pub fn generate_html_from_json(
+    json_input: &str,
+    name_file: &String,
+) -> Result<String, Box<dyn Error>> {
     // Parse json
     let data: Value = serde_json::from_str(json_input)?;
 
+    // Enlever l'extension du nom de fichier
+    let file_stem = Path::new(name_file)
+        .file_stem()
+        .ok_or("Nom de fichier invalide")?
+        .to_string_lossy();
+
+    // Ajouter l'extension .html au nom de fichier
+    let file_name_with_extension = format!("{}.html", file_stem);
+
     // Start html document
-    let mut html_output: String = format!("<div id=\"{}\">\n", nb_file);
+    let mut html_output: String = format!("<div id=\"{}\">\n", file_name_with_extension);
 
     // Check if the json is an array
     if let Value::Array(functions) = data {
@@ -70,8 +82,6 @@ pub fn write_html_in_file(
     file_name: &str,
     html_output: &String,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    println!("nom du fichier: {}", file_name);
-
     // Enlever l'extension du nom de fichier
     let file_stem = Path::new(file_name)
         .file_stem()

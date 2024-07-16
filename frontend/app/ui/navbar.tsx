@@ -14,7 +14,7 @@ const navigation = [
   { name: "Home", href: "/", current: true },
   { name: "Docs", href: "/docs", current: false },
   { name: "Start", href: "/start", current: false },
-  { name: "myDocs", href: "/myDocs", current: false },
+  // { name: "myDocs", href: "/myDocs", current: false },
 ];
 
 function classNames(...classes: any[]) {

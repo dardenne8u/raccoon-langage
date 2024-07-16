@@ -302,8 +302,8 @@ version = "0.1.0"
 dependencies = [
  "build_html",
  "regex",
- "serde_json",
  "scraper",
+ "serde_json",
 ]
 
 [[package]]
