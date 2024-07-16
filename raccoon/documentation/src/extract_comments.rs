@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::fs;
+
 
 #[derive(PartialEq)]
 enum Statement {
@@ -12,6 +12,7 @@ enum Statement {
 @name parse_comment
 @return Return the parsing comment.
 @desc A function used to parse the comment.
+@param content The content of the file.
 */
 pub fn parse_comment(content: String) -> Vec<String> {
     let mut statement = Statement::Start;
@@ -59,6 +60,7 @@ pub fn parse_comment(content: String) -> Vec<String> {
 @name generate_json
 @return A JSON string representing the comments.
 @desc A vector of comments extracted from the source code.
+@param A vector of strings containing the comments.
 */
 pub fn generate_json(comments: Vec<String>) -> String {
     let mut json: String = String::from("[\n");
