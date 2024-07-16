@@ -23,7 +23,7 @@ fn main() {
         alignment: 0x1000,
     };
 
-    let mut asm = hello_world(&mut a).unwrap();
+    let mut asm = test_stack(&mut a).unwrap();
     let mut object = Elf::new(&asm, &link_opts);
     link_elf(&mut asm, &mut object, &link_opts);
 
