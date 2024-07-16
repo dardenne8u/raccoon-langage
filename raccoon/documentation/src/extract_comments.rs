@@ -8,11 +8,7 @@ enum Statement {
     MultiLineComment,
     EndMultiLineComment,
 }
-/*
-@name parse_comment
-@return Return the parsing comment.
-@desc A function used to parse the comment.
-*/
+
 pub fn parse_comment(content: String) -> Vec<String> {
     let mut statement = Statement::Start;
     let mut comments = Vec::new();
@@ -55,11 +51,7 @@ pub fn parse_comment(content: String) -> Vec<String> {
     }
     comments
 }
-/*
-@name generate_json
-@return A JSON string representing the comments.
-@desc A vector of comments extracted from the source code.
-*/
+
 pub fn generate_json(comments: Vec<String>) -> String {
     let mut json: String = String::from("[\n");
 

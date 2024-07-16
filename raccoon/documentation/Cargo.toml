@@ -5,3 +5,5 @@ edition = "2021"
 
 [dependencies]
 regex = "1"
+build_html = "2.5.0"
+scraper = "0.12.0"
