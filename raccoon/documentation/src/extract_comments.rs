@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::fs;
+
 
 #[derive(PartialEq)]
 enum Statement {
@@ -8,7 +8,12 @@ enum Statement {
     MultiLineComment,
     EndMultiLineComment,
 }
-
+/*
+@name parse_comment
+@return Return the parsing comment.
+@desc A function used to parse the comment.
+@param content The content of the file.
+*/
 pub fn parse_comment(content: String) -> Vec<String> {
     let mut statement = Statement::Start;
     let mut comments = Vec::new();
@@ -51,7 +56,12 @@ pub fn parse_comment(content: String) -> Vec<String> {
     }
     comments
 }
-
+/*
+@name generate_json
+@return A JSON string representing the comments.
+@desc A vector of comments extracted from the source code.
+@param A vector of strings containing the comments.
+*/
 pub fn generate_json(comments: Vec<String>) -> String {
     let mut json: String = String::from("[\n");
 
