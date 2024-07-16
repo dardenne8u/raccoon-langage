@@ -1,3 +1,5 @@
+use std::process::Command;
+
 use super::symbol::Symbol;
 use iced_x86::{code_asm::*, BlockEncoderOptions};
 
@@ -11,7 +13,26 @@ pub struct Asm {
     asm_result: Box<CodeAssemblerResult>,
 }
 
-pub fn lazy_assemble(_buffer: Vec<u8>) {}
+pub fn nasm_assemble(input: &str, output: &str) {
+    let object = format!("{input}.o");
+    Command::new("nasm")
+        .arg("-f")
+        .arg("elf64")
+        .arg("-g")
+        .arg("-F")
+        .arg("dwarf")
+        .arg("-o")
+        .arg(&object)
+        .arg(input)
+        .output()
+        .unwrap();
+    Command::new("ld")
+        .arg("-o")
+        .arg(output)
+        .arg(&object)
+        .output()
+        .unwrap();
+}
 
 impl Asm {
     pub fn new(a: &mut CodeAssembler, start: &CodeLabel, data: Option<&CodeLabel>) -> Self {
