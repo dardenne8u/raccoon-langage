@@ -2,11 +2,14 @@ use crate::create_index_files::create_index_files;
 use crate::extract_comments::{generate_json, parse_comment};
 use crate::generate_html::{generate_html_from_json, write_html_in_file};
 use crate::get_file_content::get_file_content;
+use crate::create_index_files::create_index_files;
 use std::collections::HashMap;
 mod create_index_files;
 mod extract_comments;
 mod generate_html;
 mod get_file_content;
+mod create_index_files;
+
 
 fn main() {
     let file_content: HashMap<String, String> = get_file_content("./documentation/example");
