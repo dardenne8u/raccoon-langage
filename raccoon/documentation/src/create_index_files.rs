@@ -1,18 +1,17 @@
-use scraper::{Html, Selector};
 use std::fs::{self, File};
-use std::io::{self, prelude::*};
+use std::io::prelude::*;
 use std::path::Path;
 
 pub fn create_index_files() -> std::io::Result<()> {
-    let css_content=String::from("/* Sidenav menu */\n.sidenav { \n height: 100%;\n width:250px;\n position:fixed;\n z-index: 1;\n top: 0;\n left:-250px;\n background-color: #e8e8e8;\n padding-top: 60px;\n transition: left 0.5s ease;\n} \n\n /* Sidenav menu links */\n.sidenav a { \n padding: 8px 8px 8px 32px;\n text-decoration: none;\n font-size: 25px;\n color: #818181;\n display: block;\n transition: 0.3s;\n} \n\n.sidenav a:hover { \n color: #111;\n} \n\n.sidenav ul {\n list-style-type: none;\n padding: 0;\n margin: 0;\n}\n\n /* Active class */\n.sidenav.active{ \n left: 0;\n} \n\n/* Close btn */\n.sidenav .close { \n position: absolute;\n top: 0;\n right: 25px;\n font-size: 36px;\n} \n\n /* Icône burger */ \n.burger-icon span { \ndisplay: block;\n width: 35px;\n height: 5px;\n background-color: black;\n margin: 6px 0;\n} ");
+    let css_content=String::from("body {\n    font-family: \"Lato\", sans-serif;\n}\n\n.sidenav     {\n    height: 100%;\n    width: 180px;\n       position: fixed;\n    z-index: 1;\n    top: 0;\n    left: 0;\n    background-color: #a09f9f;\n   overflow-x: hidden;\n    padding-top: 20px;\n}\n\n.sidenav a {\n    padding: 6px 8px 6px 16px;\n    text-decoration: none;\n    font-size: 21px;\n    color: #000000;\n    display: block;\n}\n\n.sidenav a:hover {\n    color: #f1f1f1;\n}\n.ul{\n    padding-left: 1px;\n    list-style-type: none;\n}\n\n.main {\n    margin-left: 180px;\n    font-size: 18px;\n    padding: 0px 10px;\n}\n");
     let mut css_file = File::create("./documentation/doc_local/index.css")?;
     css_file.write_all(css_content.as_bytes())?;
 
-    let js_content = String::from("var sidenav = document.getElementById(\"mySidenav\");\nvar openBtn = document.getElementById(\"openBtn\");\nvar closeBtn = document.getElementById(\"closeBtn\");\n\nopenBtn.onclick = openNav;\ncloseBtn.onclick = closeNav;\n\n/* Set the width of the side navigation to 250px */ \nfunction openNav() { \n    sidenav.classList.add(\"active\");\n}\n\n/* Set the width of the side navigation to 0 */ \nfunction closeNav() {\n    sidenav.classList.remove(\"active\");\n} \n ");
+    let js_content = String::from("async function loadContent(page) {\n    try {\n        const response = await fetch(`./html/${page}`);\n        const content = await response.text();\n        document.getElementById('main-content').innerHTML = content;\n    } catch (error) {\n        console.error('Error loading content:', error);\n    }\n}\n");
     let mut js_file = File::create("./documentation/doc_local/script.js")?;
     js_file.write_all(js_content.as_bytes())?;
 
-    let html_content = create_html("./documentation/doc_local/html");
+    let html_content = base_html();
     let mut html_file = File::create("./documentation/doc_local/index.html")?;
     html_file.write_all(html_content.as_bytes())?;
 
@@ -20,12 +19,93 @@ pub fn create_index_files() -> std::io::Result<()> {
     Ok(())
 }
 
-pub fn create_html(directory: &str) -> String {
+fn base_html() -> String {
+    let directory = "./documentation/doc_local/html";
+    let name_files_html = scrap_name_file_html(directory);
+    let content_files_html = content_file_html(directory);
+
+    let head_html = r#"
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="index.css">
+                <script src="script.js" defer></script>
+                <title>Document</title>
+            </head>"#;
+
+    // Commencer la construction du corps de l'HTML
+    let mut body_html = String::from(
+        r#" 
+            <body>
+                <div class="sidenav">
+                    <ul class="ul">"#,
+    );
+
+
+    for file_name in name_files_html {
+        body_html.push_str(&format!(
+            "<li><a href=\"#\" onclick=\"loadContent('{}.html')\">{}</a></li>",
+            file_name, file_name
+        ));
+    }
+
+    // Terminer la liste et le corps de l'HTML
+    body_html.push_str(
+        r#"
+                    </ul>
+                </div>
+                <div id="main-content" class="main">
+                "#,
+    );
+
+    // Ajouter le contenu des fichiers HTML dans la div
+    for file_content in content_files_html {
+        body_html.push_str(&file_content);
+    }
+
+    // Terminer la div et le corps de l'HTML
+    body_html.push_str(
+        r#"
+                </div>
+            </body>
+        </html>"#,
+    );
+
+    // Assembler le résultat final
+    let result = format!("{}{}", head_html, body_html);
+
+    result
+}
+
+fn scrap_name_file_html(directory: &str) -> Vec<String> {
     let path = Path::new(directory);
-    let html_start_content = String::from("<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <link rel=\"stylesheet\" href=\"index.css\">\n        <script src=\"script.js\" defer></script>\n        <title>Document</title>\n    </head>\n    <body>\n        <div id=\"mySidenav\" class=\"sidenav\">\n            <a id=\"closeBtn\" href=\"#\" class=\"close\">×</a>\n            <ul>\n");
-    let mut html_link_content = String::new();
-    let html_link_end_content = String::from("            </ul>\n        </div>\n        <a href=\"#\" id=\"openBtn\">\n            <span class=\"burger-icon\">\n                <span></span>\n                <span></span>\n                <span></span>\n            </span>\n        </a>\n        <div>\n");
-    let mut html_add_content = String::new();
+    let mut name_files_html: Vec<String> = Vec::new();
+
+    if path.is_dir() {
+        for entry in fs::read_dir(path).expect("Directory can not be read") {
+            let entry = entry.expect("Entry can not be read");
+            let path = entry.path();
+
+            if path.is_file() {
+                if let Some(extension) = path.extension() {
+                    if extension == "html" {
+                        let file_name = path.file_stem().unwrap().to_string_lossy().into_owned();
+                        name_files_html.push(file_name);
+                    }
+                }
+            }
+        }
+    } else {
+        eprintln!("Directory not found");
+    }
+    name_files_html
+}
+
+fn content_file_html(directory: &str) -> Vec<String> {
+    let path = Path::new(directory);
+    let mut content_files_html: Vec<String> = Vec::new();
 
     if path.is_dir() {
         for entry in fs::read_dir(path).expect("Directory can not be read") {
@@ -40,27 +120,7 @@ pub fn create_html(directory: &str) -> String {
                         file.read_to_string(&mut file_content)
                             .expect("File can not be read");
 
-                        html_add_content.push_str(&file_content);
-                        html_add_content.push('\n');
-
-                        let document = Html::parse_document(&file_content);
-                        let id_selector = Selector::parse("[id]").unwrap();
-                        let h1_selector = Selector::parse("h1").unwrap();
-
-                        let h1_text = document
-                            .select(&h1_selector)
-                            .next()
-                            .map(|h1| h1.text().collect::<Vec<_>>().concat())
-                            .unwrap_or_default();
-
-                        for element in document.select(&id_selector) {
-                            if let Some(id) = element.value().attr("id") {
-                                html_link_content.push_str(&format!(
-                                    "                <li><a href=\"./html/{}\">{}</a></li>\n",
-                                    id, h1_text
-                                ));
-                            }
-                        }
+                        content_files_html.push(file_content);
                     }
                 }
             }
@@ -68,9 +128,5 @@ pub fn create_html(directory: &str) -> String {
     } else {
         eprintln!("Directory not found");
     }
-
-    let html_end_content = String::from("        </div>\n    </body>\n</html>\n");
-    let final_html_content = format!("{html_start_content}{html_link_content}{html_link_end_content}{html_add_content}{html_end_content}");
-
-    final_html_content
+    content_files_html
 }

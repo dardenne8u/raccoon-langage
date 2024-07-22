@@ -8,6 +8,7 @@ use std::path::Path;
 @name generate_html_from_json
 @return Return the HTML generated from the JSON.
 @param json_input The JSON input.
+@param name_file
 */
 pub fn generate_html_from_json(
     json_input: &str,
@@ -78,6 +79,12 @@ pub fn generate_html_from_json(
     Ok(html_output)
 }
 
+/*
+@name write_html_in_file
+@return Write the HTML in a file.
+@param file_name The name of the file.
+@param html_output The HTML output.
+*/
 pub fn write_html_in_file(
     file_name: &str,
     html_output: &String,

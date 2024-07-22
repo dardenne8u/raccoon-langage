@@ -1,38 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="index.css">
-        <script src="script.js" defer></script>
-        <title>Document</title>
-    </head>
-    <body>
-        <div id="mySidenav" class="sidenav">
-            <a id="closeBtn" href="#" class="close">×</a>
-            <ul>
-                <li><a href="./html/blabla.html">rgertjhtrjrhjrh</a></li>
-                <li><a href="./html/test.html">fonction de test</a></li>
-            </ul>
-        </div>
-        <a href="#" id="openBtn">
-            <span class="burger-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </span>
-        </a>
-        <div>
-<div id="blabla.html">
+
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="index.css">
+                <script src="script.js" defer></script>
+                <title>Document</title>
+            </head> 
+            <body>
+                <div class="sidenav">
+                    <ul class="ul"><li><a href="#" onclick="loadContent('blabla.html')">blabla</a></li><li><a href="#" onclick="loadContent('test.html')">test</a></li>
+                    </ul>
+                </div>
+                <div id="main-content" class="main">
+                <div id="blabla.html">
 <h1>rgertjhtrjrhjrh</h1>
 <p><strong>Paramètres:</strong></p>
 <table>
 <tr><th>Paramètre</th></tr>
 <tr><td>test</td></tr>
 </table>
-<p><strong>Retour:</strong> Blabla</p>
+<p><strong>Retour:</strong> lalalala</p>
 </div>
-
 <div id="test.html">
 <h1>fonction de test</h1>
 <p><strong>Description:</strong> test</p>
@@ -42,9 +32,9 @@
 <tr><td>premier</td></tr>
 <tr><td>2</td></tr>
 </table>
-<p><strong>Retour:</strong> test</p>
+<p><strong>Retour:</strong> lalala</p>
 </div>
 
-        </div>
-    </body>
-</html>
+                </div>
+            </body>
+        </html>

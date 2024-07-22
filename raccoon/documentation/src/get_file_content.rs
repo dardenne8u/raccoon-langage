@@ -21,6 +21,12 @@ pub fn get_file_content(dir: &str) -> HashMap<String, String> {
     file_content
 }
 
+/*
+@name scan_directory
+@return Scan directory for content files
+@param dir The directory to scan
+@param file_content The content of the files
+*/
 fn scan_directory(dir: &Path, file_content: &mut HashMap<String, String>) {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries {

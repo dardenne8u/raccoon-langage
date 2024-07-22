@@ -24,5 +24,5 @@ fn main() {
         // // Appeler la fonction pour écrire dans le fichier HTML
         write_html_in_file(&file_name, &html_output).expect("Échec de l'écriture du fichier HTML");
     }
-    let html_output = create_index_files();
+    let _html_output = create_index_files();
 }
