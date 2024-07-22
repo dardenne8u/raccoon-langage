@@ -4,11 +4,11 @@ use std::io::{self, prelude::*};
 use std::path::Path;
 
 pub fn create_index_files() -> std::io::Result<()> {
-    let css_content=String::from("/* Sidenav menu */\n.sidenav { \n height: 100%;\n width:250px;\n position:fixed;\n z-index: 1;\n top: 0;\n left:-250px;\n background-color: #e8e8e8;\n padding-top: 60px;\n transition: left 0.5s ease;\n} \n\n /* Sidenav menu links */\n.sidenav a { \n padding: 8px 8px 8px 32px;\n text-decoration: none;\n font-size: 25px;\n color: #818181;\n display: block;\n transition: 0.3s;\n} \n\n.sidenav a:hover { \n color: #111;\n} \n\n.sidenav ul {\n list-style-type: none;\n padding: 0;\n margin: 0;\n}\n\n /* Active class */\n.sidenav.active{ \n left: 0;\n} \n\n/* Close btn */\n.sidenav .close { \n position: absolute;\n top: 0;\n right: 25px;\n font-size: 36px;\n} \n\n /* Icône burger */ \n.burger-icon span { \ndisplay: block;\n width: 35px;\n height: 5px;\n background-color: black;\n margin: 6px 0;\n} ");
+    let css_content=String::from("body {\n    font-family: \"Lato\", sans-serif;\n}\n\n.sidenav     {\n    height: 100%;\n    width: 180px;\n       position: fixed;\n    z-index: 1;\n    top: 0;\n    left: 0;\n    background-color: #a09f9f;\n   overflow-x: hidden;\n    padding-top: 20px;\n}\n\n.sidenav a {\n    padding: 6px 8px 6px 16px;\n    text-decoration: none;\n    font-size: 21px;\n    color: #000000;\n    display: block;\n}\n\n.sidenav a:hover {\n    color: #f1f1f1;\n}\n.ul{\n    padding-left: 1px;\n    list-style-type: none;\n}\n\n.main {\n    margin-left: 180px;\n    font-size: 18px;\n    padding: 0px 10px;\n}\n");
     let mut css_file = File::create("./documentation/doc_local/index.css")?;
     css_file.write_all(css_content.as_bytes())?;
 
-    let js_content = String::from("var sidenav = document.getElementById(\"mySidenav\");\nvar openBtn = document.getElementById(\"openBtn\");\nvar closeBtn = document.getElementById(\"closeBtn\");\n\nopenBtn.onclick = openNav;\ncloseBtn.onclick = closeNav;\n\n/* Set the width of the side navigation to 250px */ \nfunction openNav() { \n    sidenav.classList.add(\"active\");\n}\n\n/* Set the width of the side navigation to 0 */ \nfunction closeNav() {\n    sidenav.classList.remove(\"active\");\n} \n ");
+    let js_content = String::from("async function loadContent(page) {\n    try {\n        const response = await fetch(`./html/${page}`);\n        const content = await response.text();\n        document.getElementById('main-content').innerHTML = content;\n    } catch (error) {\n        console.error('Error loading content:', error);\n    }\n}\n");
     let mut js_file = File::create("./documentation/doc_local/script.js")?;
     js_file.write_all(js_content.as_bytes())?;
 
@@ -22,9 +22,9 @@ pub fn create_index_files() -> std::io::Result<()> {
 
 pub fn create_html(directory: &str) -> String {
     let path = Path::new(directory);
-    let html_start_content = String::from("<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <link rel=\"stylesheet\" href=\"index.css\">\n        <script src=\"script.js\" defer></script>\n        <title>Document</title>\n    </head>\n    <body>\n        <div id=\"mySidenav\" class=\"sidenav\">\n            <a id=\"closeBtn\" href=\"#\" class=\"close\">×</a>\n            <ul>\n");
+    let html_start_content = String::from("<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <link rel=\"stylesheet\" href=\"index.css\">\n        <script src=\"script.js\" defer></script>\n        <title>Document</title>\n    </head>\n    <body>\n        <div class=\"sidenav\">\n            <ul class=\"ul\">\n");
     let mut html_link_content = String::new();
-    let html_link_end_content = String::from("            </ul>\n        </div>\n        <a href=\"#\" id=\"openBtn\">\n            <span class=\"burger-icon\">\n                <span></span>\n                <span></span>\n                <span></span>\n            </span>\n        </a>\n        <div>\n");
+    let html_link_end_content = String::from("            </ul>\n        </div>\n        <div id=\"main-content\" class=\"main\">\n");
     let mut html_add_content = String::new();
 
     if path.is_dir() {
@@ -56,7 +56,8 @@ pub fn create_html(directory: &str) -> String {
                         for element in document.select(&id_selector) {
                             if let Some(id) = element.value().attr("id") {
                                 html_link_content.push_str(&format!(
-                                    "                <li><a href=\"./html/{}\">{}</a></li>\n",
+                                    "                <li><a href=\"#\" onclick=\"loadContent('{}')\">{}</a></li>\n",
+                                    
                                     id, h1_text
                                 ));
                             }
