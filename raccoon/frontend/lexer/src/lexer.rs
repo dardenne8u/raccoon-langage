@@ -1,0 +1,129 @@
+use std::collections::HashMap;
+use std::iter::Peekable;
+use std::str::CharIndices;
+
+use lazy_static::lazy_static;
+
+use crate::error::Error;
+use crate::source_code::{SourceCode, SourcePosition};
+use crate::token::{Token, TokenKind};
+use crate::token::TokenKind::*;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Keyword {
+    Return,
+    Function
+}
+
+lazy_static! {
+    static ref KEYWORD: HashMap<&'static str, Keyword> = {
+        let mut map = HashMap::new();
+        map.insert("return", Keyword::Return);
+        map.insert("f", Keyword::Function);
+        map
+    };
+}
+
+pub struct Lexer<'a> {
+    pub source_code: &'a SourceCode,
+    pub chars: Peekable<CharIndices<'a>>,
+    pub current_position: SourcePosition,
+}
+
+impl<'a> Lexer<'a> {
+    fn next(&mut self) -> Option<(usize, char)> {
+        let next = self.chars.next();
+
+        match next {
+            Some(char) => {
+                if char.1 == '\n' {
+                    self.current_position.line += 1;
+                    self.current_position.column = 1;
+                } else {
+                    self.current_position.column += 1;
+                }
+            }
+            _ => {}
+        }
+        next
+    }
+
+    fn peek(&mut self) -> char {
+        match self.chars.peek() {
+            Some(char) => char.1,
+            None => char::default()
+        }
+    }
+
+    pub fn lex(&mut self) -> Result<Token<'a>, Error<'a>> {
+        let begin_position = self.current_position;
+        let char = self.peek();
+        let mut result :Result<Token<'a>, Error<'a>>;
+        if char == char::default() {
+            result = Ok(Token {
+                    token_kind: EndOfFile,
+                    position_range: begin_position..self.current_position,
+                    lexeme: "EOF"
+            });
+        }
+        else if char == '/' {
+            self.next();
+            if self.peek() == '/' {
+                while self.peek() != '\n' {
+                    self.next();
+                }
+
+                result = Ok(Token {
+                    token_kind: TokenKind::Comment,
+                    position_range: begin_position..self.current_position,
+                    lexeme: ""
+                });
+            } else if self.peek() == '*' {
+                let mut in_comment = true;
+
+                while in_comment || self.peek() == char::default() {
+                    if self.peek() == '*' {
+                        self.next();
+                        if self.peek() == '/' {
+                            in_comment = false;
+                        }
+                    } else {
+                        self.next();
+                    }
+                }
+
+                if in_comment && self.peek() == char::default() {
+                    result = Err(Error::UnterminatedMultilineComment {
+                        multiline_comment_position: begin_position,
+                        source_reference: self.source_code,
+                    });
+                }
+                else {
+                    result = Ok(Token {
+                        token_kind: TokenKind::Comment,
+                        position_range: begin_position..self.current_position,
+                        lexeme: "",
+                    })
+                }
+            }
+            else {
+                result = Ok(Token {
+                    token_kind: TokenKind::Punctuator(char),
+                    position_range: begin_position..self.current_position,
+                    lexeme: ""
+                });
+            }
+
+        }
+        else {
+            result = Err(Error::InvalidCharacter {
+                position: self.current_position,
+                character: char,
+                source_reference: self.source_code,
+            });
+        }
+
+        self.next();
+        result
+    }
+}

@@ -1,0 +1,12 @@
+// le commentaire
+/*second commentaire*/f add(a:int, b:int) : int {
+    return a + b;
+}
+
+f fibo(n:int) : int
+{
+    if (n < 0) return /* commentaire */ 0;
+    if (n == 0)  {return 1;}
+    return add(fibo(n-1), fibo(n-2));
+}
+

@@ -1,8 +1,7 @@
 [package]
-name = "parser"
+name = "lexer"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-trees = "0.4.2"
-regex = "1.10.5"
+lazy_static = "1.5.0"
