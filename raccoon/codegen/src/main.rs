@@ -1,10 +1,10 @@
 use clap::Parser;
 use codegen::assembler::*;
-use codegen::elf::*;
-use codegen::linker::*;
-use iced_x86::code_asm::CodeAssembler;
+use elf::{
+    symbol::{Symbol, SymbolBinding, SymbolType},
+    writer::ElfWriter,
+};
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
@@ -24,25 +24,32 @@ struct Args {
 fn main() {
     let args = Args::parse();
 
-    if args.experimental == false {
+    if !args.experimental {
         nasm_assemble(&args.file, &args.output);
-    } else if args.v2 == true {
-        let obj = ElfObject::new().unwrap();
-        fs::write(&args.file, obj.buf).unwrap();
     } else {
-        let mut a = CodeAssembler::new(64).unwrap();
-        let link_opts = LinkOpts {
-            base_addr: 0x400000,
-            alignment: 0x1000,
-        };
+        let text = [
+            0xb8, 0x01, 0x00, 0x00, 0x00, 0xbf, 0x01, 0x00, 0x00, 0x00, 0x48, 0xbe, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xba, 0x06, 0x00, 0x00, 0x00, 0x0f, 0x05, 0xb8,
+            0x3c, 0x00, 0x00, 0x00, 0xbf, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x05,
+        ];
+        let data = b"hello\n";
 
-        let mut asm = test_stack(&mut a).unwrap();
-        let mut object = Elf::new(&asm, &link_opts);
-        link_elf(&mut asm, &mut object, &link_opts);
+        let mut w = ElfWriter::new();
+        w.new_fh(1, 0, 0, 0x40);
+        w.new_shstrtab_sh(0, 0x246);
+        w.new_progdata_sh(".text", &text, 0x6, 0, 0x200, 0x40);
+        w.new_progdata_sh(".data", data, 0x3, 0, 0x240, 0x40);
+        let strtab_index = w.new_strtab_sh(0, 0x2cd);
+        w.new_symtab(strtab_index as u32, 0, 0x26d);
+        Symbol::add(
+            &mut w,
+            Some("_start"),
+            0,
+            SymbolType::NoType,
+            SymbolBinding::Global,
+        );
+        let buf = w.write();
 
-        fs::write(&args.file, object.buf).unwrap();
-        let mut perms = fs::metadata(&args.file).unwrap().permissions();
-        perms.set_mode(0o755);
-        fs::set_permissions(&args.file, perms).unwrap();
+        fs::write(&args.file, buf).unwrap();
     }
 }

@@ -1,0 +1,89 @@
+use super::utils::*;
+use super::write::Write;
+use super::writer::ElfWriter;
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Symbol {
+    pub st_name: u32,
+    pub st_info: u8,
+    pub st_other: u8,
+    pub st_shndx: u16,
+    pub st_value: u64,
+    pub st_size: u64,
+}
+
+pub enum SymbolType {
+    NoType,
+    Object,
+    Func,
+    Section,
+    File,
+}
+
+pub enum SymbolBinding {
+    Local,
+    Global,
+    Weak,
+}
+
+impl<'a, 'b> Symbol {
+    pub fn null() -> Symbol {
+        Symbol {
+            st_name: 0,
+            st_info: 0,
+            st_other: 0,
+            st_shndx: 0,
+            st_value: 0,
+            st_size: 0,
+        }
+    }
+
+    pub fn add(
+        w: &mut ElfWriter<'a, 'b>,
+        name: Option<&'a str>,
+        shndx: u16,
+        sym_type: SymbolType,
+        binding: SymbolBinding,
+    ) {
+        match name {
+            Some(name) => {
+                w.strtab.push(name);
+            }
+            None => w.strtab.push(""),
+        }
+        let index = w.sym_list.len();
+        w.sym_list.push(Symbol {
+            st_name: match name {
+                Some(_) => {
+                    let str_offset = get_str_offset(index, &w.strtab);
+                    str_offset as u32
+                }
+                None => 0,
+            },
+            st_info: get_sym_info(sym_type, binding),
+            st_other: 0,
+            st_shndx: shndx,
+            st_value: 0,
+            st_size: 0,
+        });
+    }
+}
+
+impl Write for Symbol {
+    fn write(&self) -> Vec<u8> {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(&self.st_name.to_le_bytes());
+        buf.extend_from_slice(&self.st_info.to_le_bytes());
+        buf.extend_from_slice(&self.st_other.to_le_bytes());
+        buf.extend_from_slice(&self.st_shndx.to_le_bytes());
+        buf.extend_from_slice(&self.st_value.to_le_bytes());
+        buf.extend_from_slice(&self.st_size.to_le_bytes());
+        buf
+    }
+}
+
+impl Default for Symbol {
+    fn default() -> Self {
+        Symbol::null()
+    }
+}

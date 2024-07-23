@@ -40,7 +40,7 @@ impl Asm {
             .assemble_options(0, BlockEncoderOptions::RETURN_NEW_INSTRUCTION_OFFSETS)
             .unwrap();
         let bytes = result.inner.code_buffer.clone();
-        let start = result.label_ip(&start).unwrap();
+        let start = result.label_ip(start).unwrap();
 
         match data {
             Some(data) => {
@@ -73,7 +73,7 @@ impl Asm {
         let indexs: Vec<usize> = symbol
             .positions
             .iter()
-            .map(|x| self.asm_result.label_ip(&x).unwrap() as usize)
+            .map(|x| self.asm_result.label_ip(x).unwrap() as usize)
             .collect();
         self.symbols.push(Symbol {
             name: symbol.name,

@@ -13,7 +13,7 @@ pub trait ToBytes {
 
 impl ToBytes for &str {
     fn to_bytes(&self) -> Vec<u8> {
-        self.split(" ")
+        self.split(' ')
             .map(|s| match s.strip_prefix("0x") {
                 Some(stripped_s) => stripped_s,
                 None => s,
