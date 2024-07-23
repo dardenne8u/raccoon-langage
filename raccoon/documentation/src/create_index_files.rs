@@ -26,11 +26,11 @@ pub fn create_index_files() -> std::io::Result<()> {
 
 //Set up the content of the html file
 fn base_html() -> String {
-    let directory = "./documentation/doc_local/html";
-    let name_files_html = scrap_name_file_html(directory);
-    let content_files_html = content_file_html(directory);
+    let directory: &str = "./documentation/doc_local/html";
+    let name_files_html: Vec<String> = scrap_name_file_html(directory);
+    let content_files_html: Vec<String> = content_file_html(directory);
 
-    let head_html = r#"
+    let head_html: &str = r#"
         <!DOCTYPE html>
         <html lang="en">
             <head>
@@ -53,7 +53,6 @@ fn base_html() -> String {
                     </a>
                     <ul class="ul">"#,
     );
-
 
     for file_name in name_files_html {
         body_html.push_str(&format!(

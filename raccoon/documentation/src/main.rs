@@ -9,7 +9,6 @@ mod extract_comments;
 mod generate_html;
 mod get_file_content;
 
-
 fn main() {
     // Get file content from the specified directory
     let file_content: HashMap<String, String> = get_file_content("./documentation/example");
