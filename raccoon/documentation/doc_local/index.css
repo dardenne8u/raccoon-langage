@@ -1,37 +1,67 @@
+@font-face {
+  font-family: Aquire;
+    src: url(../public/fonts/Aquire.woff2);
+}
+
 body {
     font-family: "Lato", sans-serif;
 }
 
-.sidenav     {
+h1 {
+    font-family: Aquire;
+    font-size: 30px;
+    padding-top: 20px;
+    padding-bottom: 15px;
+}
+
+p {
+    margin: 2px;
+}
+
+td {
+    padding: 2px 0px;
+}
+
+ul {
+    padding-left: 1px;
+    list-style-type: none;
+}
+
+.main {
+    margin-left: 11rem;
+    font-size: 1rem;
+    padding: 0rem 9rem;
+}
+.sidenav {
     height: 100%;
     width: 180px;
-       position: fixed;
+    position: fixed;
     z-index: 1;
     top: 0;
     left: 0;
     background-color: #a09f9f;
-   overflow-x: hidden;
+    overflow-x: hidden;
     padding-top: 20px;
 }
 
 .sidenav a {
     padding: 6px 8px 6px 16px;
     text-decoration: none;
-    font-size: 21px;
+    font-size: 19px;
     color: #000000;
     display: block;
+    font-family: Aquire;
 }
 
 .sidenav a:hover {
     color: #f1f1f1;
 }
-.ul{
-    padding-left: 1px;
-    list-style-type: none;
-}
 
-.main {
-    margin-left: 180px;
-    font-size: 18px;
-    padding: 0px 10px;
+#search-bar {
+    width: 100% ;
+    margin: 10px 0px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
 }

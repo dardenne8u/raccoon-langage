@@ -1,41 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="index.css">
-        <script src="script.js" defer></script>
-        <title>Document</title>
-    </head>
-    <body>
-        <div class="sidenav">
-            <ul class="ul">
-                <li><a href="#" onclick="loadContent('blabla.html')">rgertjhtrjrhjrh</a></li>
-                <li><a href="#" onclick="loadContent('test.html')">fonction de test</a></li>
-            </ul>
-        </div>
-        <div id="main-content" class="main">
-            <div id="blabla.html">
-            <h1>rgertjhtrjrhjrh</h1>
-            <p><strong>Paramètres:</strong></p>
-            <table>
-            <tr><th>Paramètre</th></tr>
-            <tr><td>test</td></tr>
-            </table>
-            <p><strong>Retour:</strong> Blabla</p>
-            </div>
 
-            <div id="test.html">
-            <h1>fonction de test</h1>
-            <p><strong>Description:</strong> test</p>
-            <p><strong>Paramètres:</strong></p>
-            <table>
-            <tr><th>Paramètre</th></tr>
-            <tr><td>premier</td></tr>
-            <tr><td>2</td></tr>
-            </table>
-            <p><strong>Retour:</strong> test</p>
-            </div>
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="index.css">
+                <script src="script.js" defer></script>
+                <title>Document</title>
+            </head> 
+            <body>
+                <div class="sidenav">
+                    <a href="index.html" style="text-align: center;">
+                        <img src="../public/assets/raccoon-local.png" alt="raccoon" width="90px" />
+                        <img src="../public/assets/companyName.png" alt="raccoon" width="130px" />
+                    </a>
+                    <ul class="ul"><li><a href="#" onclick="loadContent('blabla.html')">blabla</a></li>
+<li><a href="#" onclick="loadContent('test.html')">test</a></li>
+
+                    </ul>
+                </div>
+                <div id="main-content" class="main">
+                    <input type="text" id="search-bar" placeholder="Search..." onkeyup="searchFunction()">
+
+                <div id="blabla.html">
+<h1>rgertjhtrjrhjrh</h1>
+<p><strong>Paramètres:</strong></p>
+<table>
+<tr><th>Paramètre</th></tr>
+<tr><td>test</td></tr>
+</table>
+<p><strong>Retour:</strong> lalalala</p>
+</div>
+<div id="test.html">
+<h1>fonction de test</h1>
+<p><strong>Description:</strong> test</p>
+<p><strong>Paramètres:</strong></p>
+<table>
+<tr><th>Paramètre</th></tr>
+<tr><td>premier</td></tr>
+<tr><td>2</td></tr>
+</table>
+<p><strong>Retour:</strong> lalala</p>
+</div>
 
                 </div>
             </body>

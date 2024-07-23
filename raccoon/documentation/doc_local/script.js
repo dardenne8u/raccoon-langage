@@ -7,3 +7,41 @@ async function loadContent(page) {
         console.error('Error loading content:', error);
     }
 }
+
+async function searchFunction() {
+    // Declare variables
+    var input, filter, mainContent, divs, h1, p, table, i, txtValue;
+    input = document.getElementById('search-bar');
+    filter = input.value.toLowerCase();
+    mainContent = document.getElementById("main-content");
+    divs = mainContent.getElementsByTagName('div');
+
+    // Loop through all div elements and hide those who don't match the search query
+    for (i = 0; i < divs.length; i++) {
+        h1 = divs[i].getElementsByTagName("h1")[0];
+        p = divs[i].getElementsByTagName("p");
+        table = divs[i].getElementsByTagName("table")[0];
+
+        if (h1 || p || table) {
+            txtValue = h1.textContent || h1.innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                divs[i].style.display = "";
+            } else {
+                let found = false;
+                for (let j = 0; j < p.length; j++) {
+                    if (p[j].textContent.toLowerCase().indexOf(filter) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found && table) {
+                    if (table.textContent.toLowerCase().indexOf(filter) > -1) {
+                        found = true;
+                    }
+                }
+                divs[i].style.display = found ? "" : "none";
+            }
+        }
+    }
+}
+    
