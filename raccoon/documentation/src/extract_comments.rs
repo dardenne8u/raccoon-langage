@@ -7,6 +7,8 @@ enum Statement {
     Slash,
     MultiLineComment,
     EndMultiLineComment,
+    CheckLineReturn,
+    CheckIsFunction,
 }
 /*
 @name parse_comment
@@ -43,14 +45,35 @@ pub fn parse_comment(content: String) -> Vec<String> {
             }
             Statement::EndMultiLineComment => {
                 if character == '/' {
-                    statement = Statement::Start;
-                    comments.push(current_comment.trim().to_string());
-                    current_comment.clear();
+                    statement = Statement::CheckLineReturn;
+                    
                 } else {
                     current_comment.push('*');
                     current_comment.push(character);
                     statement = Statement::MultiLineComment;
                 }
+            }
+            Statement::CheckLineReturn => {
+                if character == '\n' {
+                    statement = Statement::CheckIsFunction;
+                }
+                else if character == '\r' || character == ' ' {
+
+                }
+                else {
+                    statement = Statement::Start;
+                }
+            }
+            Statement::CheckIsFunction => {
+
+                if character == ' ' {continue;}
+
+                if character == 'f' {
+                    comments.push(current_comment.trim().to_string());
+                    current_comment.clear();
+                }
+                
+                statement = Statement::Start;
             }
         }
     }

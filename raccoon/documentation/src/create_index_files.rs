@@ -3,16 +3,16 @@ use std::io::prelude::*;
 use std::path::Path;
 
 pub fn create_index_files() -> std::io::Result<()> {
-    let css_content=String::from("body {\n    font-family: \"Lato\", sans-serif;\n}\n\n.sidenav     {\n    height: 100%;\n    width: 180px;\n       position: fixed;\n    z-index: 1;\n    top: 0;\n    left: 0;\n    background-color: #a09f9f;\n   overflow-x: hidden;\n    padding-top: 20px;\n}\n\n.sidenav a {\n    padding: 6px 8px 6px 16px;\n    text-decoration: none;\n    font-size: 21px;\n    color: #000000;\n    display: block;\n}\n\n.sidenav a:hover {\n    color: #f1f1f1;\n}\n.ul{\n    padding-left: 1px;\n    list-style-type: none;\n}\n\n.main {\n    margin-left: 180px;\n    font-size: 18px;\n    padding: 0px 10px;\n}\n");
-    let mut css_file = File::create("./documentation/doc_local/index.css")?;
+    let css_content: String=String::from("body {\n    font-family: \"Lato\", sans-serif;\n}\n\n.sidenav     {\n    height: 100%;\n    width: 180px;\n       position: fixed;\n    z-index: 1;\n    top: 0;\n    left: 0;\n    background-color: #a09f9f;\n   overflow-x: hidden;\n    padding-top: 20px;\n}\n\n.sidenav a {\n    padding: 6px 8px 6px 16px;\n    text-decoration: none;\n    font-size: 21px;\n    color: #000000;\n    display: block;\n}\n\n.sidenav a:hover {\n    color: #f1f1f1;\n}\n.ul{\n    padding-left: 1px;\n    list-style-type: none;\n}\n\n.main {\n    margin-left: 180px;\n    font-size: 18px;\n    padding: 0px 10px;\n}\n");
+    let mut css_file: File = File::create("./documentation/doc_local/index.css")?;
     css_file.write_all(css_content.as_bytes())?;
 
-    let js_content = String::from("async function loadContent(page) {\n    try {\n        const response = await fetch(`./html/${page}`);\n        const content = await response.text();\n        document.getElementById('main-content').innerHTML = content;\n    } catch (error) {\n        console.error('Error loading content:', error);\n    }\n}\n");
-    let mut js_file = File::create("./documentation/doc_local/script.js")?;
+    let js_content: String = String::from("async function loadContent(page) {\n    try {\n        const response = await fetch(`./html/${page}`);\n        const content = await response.text();\n        document.getElementById('main-content').innerHTML = content;\n    } catch (error) {\n        console.error('Error loading content:', error);\n    }\n}\n");
+    let mut js_file: File = File::create("./documentation/doc_local/script.js")?;
     js_file.write_all(js_content.as_bytes())?;
 
-    let html_content = base_html();
-    let mut html_file = File::create("./documentation/doc_local/index.html")?;
+    let html_content: String = base_html();
+    let mut html_file: File = File::create("./documentation/doc_local/index.html")?;
     html_file.write_all(html_content.as_bytes())?;
 
     println!("{}", html_content);
@@ -20,11 +20,11 @@ pub fn create_index_files() -> std::io::Result<()> {
 }
 
 fn base_html() -> String {
-    let directory = "./documentation/doc_local/html";
-    let name_files_html = scrap_name_file_html(directory);
-    let content_files_html = content_file_html(directory);
+    let directory: &str = "./documentation/doc_local/html";
+    let name_files_html: Vec<String> = scrap_name_file_html(directory);
+    let content_files_html: Vec<String> = content_file_html(directory);
 
-    let head_html = r#"
+    let head_html: &str = r#"
         <!DOCTYPE html>
         <html lang="en">
             <head>
@@ -36,13 +36,12 @@ fn base_html() -> String {
             </head>"#;
 
     // Commencer la construction du corps de l'HTML
-    let mut body_html = String::from(
+    let mut body_html: String = String::from(
         r#" 
             <body>
                 <div class="sidenav">
                     <ul class="ul">"#,
     );
-
 
     for file_name in name_files_html {
         body_html.push_str(&format!(
@@ -74,7 +73,7 @@ fn base_html() -> String {
     );
 
     // Assembler le résultat final
-    let result = format!("{}{}", head_html, body_html);
+    let result: String = format!("{}{}", head_html, body_html);
 
     result
 }

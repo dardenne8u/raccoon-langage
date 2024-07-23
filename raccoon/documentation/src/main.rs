@@ -8,14 +8,10 @@ mod extract_comments;
 mod generate_html;
 mod get_file_content;
 
-
 fn main() {
     let file_content: HashMap<String, String> = get_file_content("./documentation/example");
 
     for (file_name, content) in &file_content {
-        println!("Fichier: {}", file_name);
-        println!("-----------------------------------");
-
         let parsed_comments = parse_comment(content.to_string());
         let json_output = generate_json(parsed_comments);
 
