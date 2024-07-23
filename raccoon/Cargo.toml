@@ -1,5 +1,8 @@
 [workspace]
+resolver = "2"
 members = [
     "codegen",
-    "frontend/lexer"
+    "frontend/lexer",
+    "lsp",
+    "documentation"
 ]
