@@ -1,5 +1,5 @@
 use super::utils::get_str_from_offset;
-use super::writer::ElfWriter;
+use super::writer::Elf;
 use std::fs;
 
 #[test]
@@ -13,7 +13,7 @@ fn hello() {
     assert_eq!(text.len(), 0x27);
     assert_eq!(data.len(), 0x6);
 
-    let mut w = ElfWriter::new();
+    let mut w = Elf::new();
     w.new_fh(1, 0, 0, 0x40);
     w.new_shstrtab_sh(0, 0x246);
     w.new_progdata_sh(".text", &text, 0x6, 0, 0x200, 0x40);

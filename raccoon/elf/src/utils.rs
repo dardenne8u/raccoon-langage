@@ -1,6 +1,6 @@
 use std::str::from_utf8;
 
-use super::symbol::{SymbolBinding, SymbolType};
+use super::symbol::{Binding, Type};
 
 pub fn calculate_shstrtab_size(strtab: &[&str]) -> u64 {
     strtab
@@ -17,6 +17,7 @@ pub fn calculate_strtab_size(strtab: &[&str]) -> u64 {
         .flat_map(|s| [s.as_bytes(), &[0]].concat())
         .collect::<Vec<u8>>()
         .len() as u64
+        + 1
 }
 
 pub fn get_shstr_offset(index: usize, strtab: &[&str]) -> u64 {
@@ -26,11 +27,15 @@ pub fn get_shstr_offset(index: usize, strtab: &[&str]) -> u64 {
 }
 
 pub fn get_str_offset(index: usize, strtab: &[&str]) -> u64 {
-    strtab[..index]
-        .iter()
-        .filter(|s| !s.is_empty())
-        .fold(0, |sum, str| sum + str.len() as u64 + 1)
-        + 1
+    if index == 0 {
+        0
+    } else {
+        strtab[..index]
+            .iter()
+            .filter(|s| !s.is_empty())
+            .fold(0, |sum, str| sum + str.len() as u64 + 1)
+            + 1
+    }
 }
 
 pub fn get_str_from_offset(offset: usize, strtab: &[&str]) -> String {
@@ -44,19 +49,19 @@ pub fn get_str_from_offset(offset: usize, strtab: &[&str]) -> String {
         .to_owned()
 }
 
-pub fn get_sym_info(sym_type: SymbolType, binding: SymbolBinding) -> u8 {
+pub fn get_sym_info(sym_type: Type, binding: Binding) -> u8 {
     let type_bytes: u8 = match sym_type {
-        SymbolType::NoType => 0,
-        SymbolType::Object => 1,
-        SymbolType::Func => 2,
-        SymbolType::Section => 3,
-        SymbolType::File => 4,
+        Type::NoType => 0,
+        Type::Object => 1,
+        Type::Func => 2,
+        Type::Section => 3,
+        Type::File => 4,
     };
 
     let binding_bytes: u8 = match binding {
-        SymbolBinding::Local => 0,
-        SymbolBinding::Global => 1,
-        SymbolBinding::Weak => 2,
+        Binding::Local => 0,
+        Binding::Global => 1,
+        Binding::Weak => 2,
     };
 
     binding_bytes << 4 | type_bytes

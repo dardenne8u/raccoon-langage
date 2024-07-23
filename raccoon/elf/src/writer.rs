@@ -1,11 +1,11 @@
 use super::file_header::FileHeader;
 use super::section_header::SectionHeader;
-use super::symbol::*;
-use super::utils::*;
+use super::symbol::{Binding, Symbol, Type};
+use super::utils::{calculate_shstrtab_size, calculate_strtab_size, get_str_from_offset};
 use super::write::Write;
 
-#[derive(Debug, PartialEq, Eq)]
-pub struct ElfWriter<'a, 'b> {
+#[derive(Debug, PartialEq, Eq, Clone)]
+pub struct Elf<'a, 'b> {
     pub fh: FileHeader,
     pub sh_list: Vec<SectionHeader>,
     pub sym_list: Vec<Symbol>,
@@ -15,9 +15,9 @@ pub struct ElfWriter<'a, 'b> {
     pub offset: usize,
 }
 
-impl<'a, 'b> ElfWriter<'a, 'b> {
+impl<'a, 'b> Elf<'a, 'b> {
     pub fn new() -> Self {
-        ElfWriter {
+        Elf {
             fh: FileHeader::null(),
             sh_list: vec![SectionHeader::null()],
             sym_list: vec![Symbol::null()],
@@ -80,11 +80,11 @@ impl<'a, 'b> ElfWriter<'a, 'b> {
             0,
         );
         self.prog_data.push((data, index as usize));
-        Symbol::add(self, None, index, SymbolType::Section, SymbolBinding::Local);
+        Symbol::add(self, None, index, Type::Section, Binding::Local);
     }
 }
 
-impl<'a, 'b> ElfWriter<'a, 'b> {
+impl<'a, 'b> Elf<'a, 'b> {
     pub fn write(&mut self) -> Vec<u8> {
         let mut buf = Vec::new();
         self.fh.e_shnum = self.sh_list.len() as u16;
@@ -126,8 +126,8 @@ impl<'a, 'b> ElfWriter<'a, 'b> {
     }
 }
 
-impl<'a, 'b> Default for ElfWriter<'a, 'b> {
+impl<'a, 'b> Default for Elf<'a, 'b> {
     fn default() -> Self {
-        ElfWriter::new()
+        Elf::new()
     }
 }

@@ -1,8 +1,8 @@
 use super::utils::get_shstr_offset;
 use super::write::Write;
-use super::writer::ElfWriter;
+use super::writer::Elf;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub struct SectionHeader {
     pub sh_name: u32,
     pub sh_type: u32,
@@ -17,8 +17,9 @@ pub struct SectionHeader {
 }
 
 impl<'a, 'b> SectionHeader {
+    #[allow(clippy::too_many_arguments)]
     pub fn add(
-        w: &mut ElfWriter<'a, 'b>,
+        w: &mut Elf<'a, 'b>,
         name: &'a str,
         sh_type: u32,
         sh_flags: u64,

@@ -1,8 +1,8 @@
 use clap::Parser;
 use codegen::assembler::*;
 use elf::{
-    symbol::{Symbol, SymbolBinding, SymbolType},
-    writer::ElfWriter,
+    symbol::{Binding, Symbol, Type},
+    writer::Elf,
 };
 use std::fs;
 
@@ -34,20 +34,14 @@ fn main() {
         ];
         let data = b"hello\n";
 
-        let mut w = ElfWriter::new();
+        let mut w = Elf::new();
         w.new_fh(1, 0, 0, 0x40);
         w.new_shstrtab_sh(0, 0x246);
         w.new_progdata_sh(".text", &text, 0x6, 0, 0x200, 0x40);
         w.new_progdata_sh(".data", data, 0x3, 0, 0x240, 0x40);
         let strtab_index = w.new_strtab_sh(0, 0x2cd);
         w.new_symtab(strtab_index as u32, 0, 0x26d);
-        Symbol::add(
-            &mut w,
-            Some("_start"),
-            0,
-            SymbolType::NoType,
-            SymbolBinding::Global,
-        );
+        Symbol::add(&mut w, Some("_start"), 0, Type::NoType, Binding::Global);
         let buf = w.write();
 
         fs::write(&args.file, buf).unwrap();

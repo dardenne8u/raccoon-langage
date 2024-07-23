@@ -1,6 +1,6 @@
 use super::write::Write;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub struct FileHeader {
     pub ei_magic: [u8; 4],
     pub ei_class: u8,

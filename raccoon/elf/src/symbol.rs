@@ -1,8 +1,8 @@
-use super::utils::*;
+use super::utils::{get_str_offset, get_sym_info};
 use super::write::Write;
-use super::writer::ElfWriter;
+use super::writer::Elf;
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub struct Symbol {
     pub st_name: u32,
     pub st_info: u8,
@@ -12,7 +12,8 @@ pub struct Symbol {
     pub st_size: u64,
 }
 
-pub enum SymbolType {
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum Type {
     NoType,
     Object,
     Func,
@@ -20,7 +21,8 @@ pub enum SymbolType {
     File,
 }
 
-pub enum SymbolBinding {
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+pub enum Binding {
     Local,
     Global,
     Weak,
@@ -39,11 +41,11 @@ impl<'a, 'b> Symbol {
     }
 
     pub fn add(
-        w: &mut ElfWriter<'a, 'b>,
+        w: &mut Elf<'a, 'b>,
         name: Option<&'a str>,
         shndx: u16,
-        sym_type: SymbolType,
-        binding: SymbolBinding,
+        sym_type: Type,
+        binding: Binding,
     ) {
         match name {
             Some(name) => {
