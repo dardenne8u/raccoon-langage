@@ -6,13 +6,17 @@ use lazy_static::lazy_static;
 
 use crate::error::Error;
 use crate::source_code::{SourceCode, SourcePosition};
-use crate::token::{Token, TokenKind};
+use crate::token::{LiteralConstantType, Token, TokenKind};
 use crate::token::TokenKind::*;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Keyword {
     Return,
-    Function
+    Function,
+    While,
+    For,
+
+
 }
 
 lazy_static! {
@@ -20,6 +24,8 @@ lazy_static! {
         let mut map = HashMap::new();
         map.insert("return", Keyword::Return);
         map.insert("f", Keyword::Function);
+        map.insert("while", Keyword::While);
+        map.insert("for", Keyword::For);
         map
     };
 
@@ -65,7 +71,7 @@ impl<'a> Lexer<'a> {
         let begin_position = self.current_position;
         let char = self.peek();
         let mut word = String::new();
-        let mut result :Result<Token<'a>, Error<'a>>;
+        let result :Result<Token<'a>, Error<'a>>;
         if char == char::default() {
             result = Ok(Token {
                     token_kind: EndOfFile,
@@ -146,11 +152,27 @@ impl<'a> Lexer<'a> {
                 self.next();
             }
 
-            result = Ok(Token {
-                token_kind: LiteralConstant,
-                position_range: begin_position..self.current_position,
-                lexeme: ""
-            });
+            if word.contains('.') {
+                result = Ok(Token {
+                    token_kind: LiteralConstant(LiteralConstantType::Float {
+                        value: word.leak(),
+                        literal_suffix: None,
+                    }),
+                    position_range: begin_position..self.current_position,
+                    lexeme: ""
+                });
+            }
+            else {
+                result = Ok(Token {
+                    token_kind: LiteralConstant(LiteralConstantType::Integer {
+                        value: word.leak(),
+                        literal_suffix: None,
+                    }),
+                    position_range: begin_position..self.current_position,
+                    lexeme: ""
+                });
+            }
+
         }
         else {
             while self.peek() != ' ' && self.peek() != '\n' && self.peek() != char::default() && !PUNCTUATOR.contains(&self.peek()){
