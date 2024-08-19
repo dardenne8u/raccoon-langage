@@ -1,6 +1,6 @@
 use crate::source_code::{SourceCode, SourcePosition};
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Error<'a> {
     InvalidCharacter {
         position: SourcePosition,

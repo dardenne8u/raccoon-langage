@@ -2,7 +2,8 @@
 resolver = "2"
 members = [
     "codegen",
-    "frontend/lexer",
     "lsp",
-    "documentation"
-, "frontend/parser"]
+    "documentation",
+    "frontend/lexer",
+    "frontend/parser"
+]
