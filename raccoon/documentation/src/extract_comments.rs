@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 
-
 #[derive(PartialEq)]
 enum Statement {
     Start,
@@ -46,7 +45,6 @@ pub fn parse_comment(content: String) -> Vec<String> {
             Statement::EndMultiLineComment => {
                 if character == '/' {
                     statement = Statement::CheckLineReturn;
-                    
                 } else {
                     current_comment.push('*');
                     current_comment.push(character);
@@ -56,23 +54,25 @@ pub fn parse_comment(content: String) -> Vec<String> {
             Statement::CheckLineReturn => {
                 if character == '\n' {
                     statement = Statement::CheckIsFunction;
-                }
-                else if character == '\r' || character == ' ' {
-
-                }
-                else {
+                } else if character == '\r' || character == ' ' {
+                } else {
                     statement = Statement::Start;
                 }
             }
             Statement::CheckIsFunction => {
-
-                if character == ' ' {continue;}
+                if character == ' ' {
+                    continue;
+                }
 
                 if character == 'f' {
+                    current_comment.insert(0, 'f');
+                    comments.push(current_comment.trim().to_string());
+                    current_comment.clear();
+                } else if character == 'c' {
+                    current_comment.insert(0, 'c');
                     comments.push(current_comment.trim().to_string());
                     current_comment.clear();
                 }
-                
                 statement = Statement::Start;
             }
         }
@@ -101,8 +101,20 @@ pub fn generate_json(comments: Vec<String>) -> String {
         // A hashmap to store the contents of the tags.
         let mut tag_map: HashMap<String, Vec<String>> = HashMap::new();
 
+        // Determine if it's a function or a class.
+        let comment_type = if comment.starts_with("f") {
+            "function"
+        } else if comment.starts_with("c") {
+            "class"
+        } else {
+            "unknown"
+        };
+
+        // Remove the first line (which contains the 'f' or 'c') from the comment.
+        let lines: Vec<&str> = comment.lines().skip(1).collect();
+
         // Iterate over each line of the comment.
-        for line in comment.lines() {
+        for line in lines {
             let trimmed_line: &str = line.trim(); // Remove leading and trailing spaces.
 
             // Check if the line starts with one of the tags.
@@ -135,6 +147,9 @@ pub fn generate_json(comments: Vec<String>) -> String {
             entry.push(current_content.trim().replace('\"', "\\\""));
         }
 
+        // Include the type of the comment (function or class).
+        comment_json.push_str(&format!("    \"type\": \"{}\",\n", comment_type));
+
         // Build the JSON for each tag and its content.
         for (tag, contents) in tag_map.iter() {
             if !first {
@@ -166,5 +181,6 @@ pub fn generate_json(comments: Vec<String>) -> String {
 
     // Add a closing bracket and return the JSON string.
     json.push_str("\n]");
+    println!("{}", json);
     json
 }

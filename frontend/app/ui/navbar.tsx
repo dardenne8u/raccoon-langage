@@ -44,10 +44,10 @@ export default function NavBar() {
                 </DisclosureButton>
               </div>
               <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start ">
-                <div className="flex flex-shrink-0 items-center ">
+                <div className="flex flex-shrink-0 items-center mr-8">
                   <Image
-                    className="h-8 w-auto"
-                    src="/assets/raccoon.png"
+                    className="h-4 w-32"
+                    src="/assets/companyName.png"
                     alt="Your Company"
                     width={2500}
                     height={2500}

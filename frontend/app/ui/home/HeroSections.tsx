@@ -21,7 +21,16 @@ export default function HeroSections() {
             }}
           />
         </div>
-        <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56 z-10 relative">
+        <div className="mx-auto max-w-2xl py-32 sm:py-32 lg:py-16 z-10 relative">
+          <div className="sm:mb-8 sm:flex sm:justify-center pb-4">
+            <Image
+              className="h-24 w-auto -z-10 opacity-75"
+              src="/assets/raccoon.png"
+              alt="Logo company"
+              width={2500}
+              height={2500}
+            />
+          </div>
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
               Announcing our next round of funding.{" "}
@@ -39,7 +48,11 @@ export default function HeroSections() {
               </p>
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-            Raccoon is a cutting-edge programming language designed to make your coding experience more efficient, enjoyable, and powerful. Whether you're a seasoned developer or just starting out, Raccoon offers the tools and features you need to bring your ideas to life.
+              Raccoon is a cutting-edge programming language designed to make
+              your coding experience more efficient, enjoyable, and powerful.
+              Whether you&apos;re a seasoned developer or just starting out,
+              Raccoon offers the tools and features you need to bring your ideas
+              to life.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <a

@@ -17,57 +17,85 @@ pub fn generate_html_from_json(
     // Parse json
     let data: Value = serde_json::from_str(json_input)?;
 
-    // Enlever l'extension du nom de fichier
+    // remove the extension from the file name
     let file_stem = Path::new(name_file)
         .file_stem()
         .ok_or("Nom de fichier invalide")?
         .to_string_lossy();
 
-    // Ajouter l'extension .html au nom de fichier
-    let file_name_with_extension = format!("{}.html", file_stem);
+    // add the extension to the file name
+    let file_name_with_extension: String = format!("{}.html", file_stem);
 
     // Start html document
     let mut html_output: String = format!("<div id=\"{}\">\n", file_name_with_extension);
 
     // Check if the json is an array
-    if let Value::Array(functions) = data {
-        // Loop through the array
-        for function in functions {
-            // Check if the value is an object
-            if let Value::Object(map) = function {
-                if let Some(name) = map.get("name") {
-                    html_output.push_str(&format!("<h1>{}</h1>\n", name.as_str().unwrap_or("")));
-                }
-                if let Some(desc) = map.get("desc") {
-                    html_output.push_str(&format!(
-                        "<p><strong>Description:</strong> {}</p>\n",
-                        desc.as_str().unwrap_or("")
-                    ));
-                }
-                if let Some(param) = map.get("param") {
-                    html_output.push_str(&format!("<p><strong>Paramètres:</strong></p>\n<table>\n<tr><th>Paramètre</th></tr>\n"));
-                    if let Value::Array(params) = param {
-                        for param in params {
-                            html_output.push_str(&format!(
-                                "<tr><td>{}</td></tr>\n",
-                                param.as_str().unwrap_or("")
-                            ));
-                        }
+    if let Value::Array(items) = data {
+        let mut classes = vec![];
+        let mut functions = vec![];
+
+        // Loop through the array and categorize items into classes and functions
+        for item in items {
+            if let Value::Object(map) = item {
+                if let Some(Value::String(type_str)) = map.get("type") {
+                    match type_str.as_str() {
+                        "class" => classes.push(map),
+                        "function" => functions.push(map),
+                        _ => (),
                     }
-                    html_output.push_str("</table>\n");
                 }
-                if let Some(return_val) = map.get("return") {
-                    html_output.push_str(&format!(
-                        "<p><strong>Retour:</strong> {}</p>\n",
-                        return_val.as_str().unwrap_or("")
-                    ));
+            }
+        }
+
+        // Process classes first
+        for class in classes {
+            if let Some(name) = class.get("name") {
+                html_output.push_str(&format!("<h1>Class: {}</h1>\n", name.as_str().unwrap_or("")));
+            }
+            if let Some(desc) = class.get("desc") {
+                html_output.push_str(&format!(
+                    "<p><strong>Description:</strong> {}</p>\n",
+                    desc.as_str().unwrap_or("")
+                ));
+            }
+        }
+
+        // Process functions after classes
+        for function in functions {
+            if let Some(name) = function.get("name") {
+                html_output.push_str(&format!("<h1>Function: {}</h1>\n", name.as_str().unwrap_or("")));
+            }
+            if let Some(desc) = function.get("desc") {
+                html_output.push_str(&format!(
+                    "<p><strong>Description:</strong> {}</p>\n",
+                    desc.as_str().unwrap_or("")
+                ));
+            }
+            if let Some(param) = function.get("param") {
+                html_output.push_str(
+                    &format!("<p><strong>Paramètres:</strong></p>\n<table>\n<tr><th>Paramètre</th></tr>\n")
+                );
+                if let Value::Array(params) = param {
+                    for param in params {
+                        html_output.push_str(&format!(
+                            "<tr><td>{}</td></tr>\n",
+                            param.as_str().unwrap_or("")
+                        ));
+                    }
                 }
-                if let Some(example) = map.get("example") {
-                    html_output.push_str(&format!(
-                        "<p>Exemple : <code> {}</code></p>\n",
-                        example.as_str().unwrap_or("")
-                    ));
-                }
+                html_output.push_str("</table>\n");
+            }
+            if let Some(return_val) = function.get("return") {
+                html_output.push_str(&format!(
+                    "<p><strong>Retour:</strong> {}</p>\n",
+                    return_val.as_str().unwrap_or("")
+                ));
+            }
+            if let Some(example) = function.get("example") {
+                html_output.push_str(&format!(
+                    "<p>Exemple : <code>{}</code></p>\n",
+                    example.as_str().unwrap_or("")
+                ));
             }
         }
     }

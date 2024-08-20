@@ -1,6 +1,18 @@
 /*
-@name rgertjhtrjrhjrh
-@return lalalala
-@param test
+@name add
+@return result
+@param 1 number
+@param 2 number
+@example 
+f add (a, b) :int {
+  result = a + b;
+}
 */
 f 
+
+                                                            
+/*
+@name maths
+@desc some basic operation
+*/
+class Maths
