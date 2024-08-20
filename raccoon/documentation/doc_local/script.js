@@ -2,11 +2,42 @@ async function loadContent(page) {
     try {
         const response = await fetch(`./html/${page}`);
         const content = await response.text();
-        document.getElementById('main-content').innerHTML = content;
-    } catch (error) {
+
+        // Create link element
+        const link = document.createElement("a");
+        link.href = "index.html";
+
+        // Create the return arrow element
+        const img1 = document.createElement('img');
+        img1.src = '../public/assets/return.png';
+        img1.alt = 'return';
+        img1.width = 30;
+        img1.style.marginTop = '36px';
+        img1.style.marginRight = '20px';
+
+        // Append arrow element to link element
+        link.appendChild(img1);
+
+        // Set the innerHTML content for mainContent
+        const mainContent = document.getElementById('main-content');
+        mainContent.innerHTML = content;
+
+        // Prepend the link element to the main content
+        mainContent.insertBefore(link, mainContent.firstChild);
+        mainContent.style.display = 'flex';
+
+        // Set the innerHTML content for path
+        const path = document.createElement("p");
+        path.innerHTML = "./" + page;
+
+        const pageId = document.getElementById(page);
+        pageId.insertBefore(path, pageId.firstChild);
+
+   } catch (error) {
         console.error('Error loading content:', error);
     }
 }
+
 
 async function searchFunction() {
     // Declare variables

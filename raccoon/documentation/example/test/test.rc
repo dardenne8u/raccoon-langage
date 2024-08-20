@@ -1,18 +1,19 @@
 /*
-@name fonction de test
-@desc test
-@return lalala
-@param premier
-@param 2
+@name getName
+@desc function to get name
+@return name
+@example 
+f getName () {
+  
+}
 */
-
-f 
+f getName () {
+  
+}
 
 /*
-@name fonction de test 2
-@desc test
-@return lalala
-@param premier
-@param 2
+@name setName
+@desc function to set name
+@param name
 */
 f
