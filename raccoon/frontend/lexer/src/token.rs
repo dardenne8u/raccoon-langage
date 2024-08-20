@@ -7,11 +7,9 @@ use crate::source_code::SourcePosition;
 pub enum LiteralConstantType<'a> {
     Integer {
         value: &'a str,
-        literal_suffix: Option<&'a str>
     },
     Float {
         value: &'a str,
-        literal_suffix: Option<&'a str>
     },
     Boolean(bool)
 }

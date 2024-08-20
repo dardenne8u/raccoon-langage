@@ -170,7 +170,6 @@ impl<'a> Lexer<'a> {
                 result = Ok(Token {
                     token_kind: LiteralConstant(LiteralConstantType::Float {
                         value: word.leak(),
-                        literal_suffix: None,
                     }),
                     position_range: begin_position..self.current_position,
                     lexeme: ""
@@ -180,7 +179,6 @@ impl<'a> Lexer<'a> {
                 result = Ok(Token {
                     token_kind: LiteralConstant(LiteralConstantType::Integer {
                         value: word.leak(),
-                        literal_suffix: None,
                     }),
                     position_range: begin_position..self.current_position,
                     lexeme: ""

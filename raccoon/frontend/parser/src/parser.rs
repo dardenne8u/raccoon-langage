@@ -124,7 +124,6 @@ impl<'a> Parser<'a> {
                                     LiteralConstant(constantType) => constantType,
                                     _ => LiteralConstantType::Integer {
                                         value: "-1",
-                                        literal_suffix: None,
                                     }
                                 }
                             ),
