@@ -153,12 +153,12 @@ impl<'a> Lexer<'a> {
 
         }
         else if PUNCTUATOR.contains(&char) {
+            self.next();
             result = Ok(Token{
                 token_kind: Punctuator(char),
                 position_range: begin_position..self.current_position,
                 lexeme: char.to_string().leak()
             });
-            self.next();
         }
         else if char.is_digit(10) {
             while self.peek().is_digit(10) || self.peek() == '.' {

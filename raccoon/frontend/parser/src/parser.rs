@@ -1,8 +1,15 @@
-use lexer::lexer::Lexer;
+use std::char::decode_utf16;
+use lexer::lexer::{Keyword, Lexer};
+use lexer::lexer::Keyword::Return;
 use lexer::source_code::SourceCode;
-use lexer::token::{Token, TokenKind};
+use lexer::token::{LiteralConstantType, Token, TokenKind};
+use lexer::token::TokenKind::{LiteralConstant, Punctuator};
+use crate::abstract_syntax_tree::PositionWrapper;
 use crate::declaration::Declaration;
 use crate::error::Error;
+use crate::expression::Expression::LiteralExpression;
+use crate::statement::Statement;
+use crate::statement::Statement::ReturnStatement;
 
 pub struct Parser<'a> {
     lexer: Lexer<'a>,
@@ -99,17 +106,42 @@ impl<'a> Parser<'a> {
             declarations: Vec::new()
         };
 
-        self.move_to_significant();
 
         while !matches!(self.peek().token_kind, TokenKind::EndOfFile) {
-            println!("{:?}", self.peek());
+            if self.peek().token_kind == TokenKind::Keyword(Keyword::Return) {
+                let start = self.peek().position_range.start.clone();
+                self.move_to_significant();
+
+
+                self.move_to_significant();
+                if self.peek().token_kind == Punctuator(';') {
+                    let end = self.peek().position_range.end.clone();
+                    let statement = ReturnStatement {
+                        expression: PositionWrapper{
+                            position: start..end,
+                            value: LiteralExpression(
+                                match self.peek_back().clone().token_kind {
+                                    LiteralConstant(constantType) => constantType,
+                                    _ => LiteralConstantType::Integer {
+                                        value: "-1",
+                                        literal_suffix: None,
+                                    }
+                                }
+                            ),
+                        }
+                    };
+                    program.declarations.push(statement);
+                }
+            }
             self.move_to_significant();
         }
 
         Some(program)
     }
+
 }
 
+#[derive(Debug)]
 pub struct Program<'a> {
-    declarations: Vec<Declaration<'a>>
+    declarations: Vec<Statement<'a>>
 }
