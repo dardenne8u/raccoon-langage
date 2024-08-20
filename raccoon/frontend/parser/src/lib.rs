@@ -3,6 +3,7 @@ mod declaration;
 mod statement;
 mod expression;
 mod error;
+mod parser;
 
 pub fn add(left: usize, right: usize) -> usize {
     left + right

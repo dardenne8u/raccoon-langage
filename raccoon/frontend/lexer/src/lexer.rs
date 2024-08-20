@@ -31,7 +31,7 @@ lazy_static! {
 
     static ref PUNCTUATOR: Vec<char> = {
         vec![
-            '(',')','[',']','{','}',';',',','\n',':','-','=','+','\r'
+            '(',')','[',']','{','}',';',',',':','-','=','+'
         ]
     };
 }
@@ -43,6 +43,14 @@ pub struct Lexer<'a> {
 }
 
 impl<'a> Lexer<'a> {
+    pub fn new(source_code: &'a SourceCode) -> Self {
+        Self {
+            source_code: source_code.clone(),
+            chars: source_code.source_code.char_indices().peekable(),
+            current_position: Default::default(),
+        }
+    }
+
     fn next(&mut self) -> Option<(usize, char)> {
         let next = self.chars.next();
 
@@ -69,9 +77,15 @@ impl<'a> Lexer<'a> {
 
     pub fn lex(&mut self) -> Result<Token<'a>, Error<'a>> {
         let begin_position = self.current_position;
-        let char = self.peek();
+        let mut char = self.peek();
         let mut word = String::new();
         let result :Result<Token<'a>, Error<'a>>;
+
+        if char == '\n' {
+            self.next();
+            char = self.peek();
+        }
+
         if char == char::default() {
             result = Ok(Token {
                     token_kind: EndOfFile,
@@ -194,6 +208,7 @@ impl<'a> Lexer<'a> {
                 });
             }
         }
+
 
         result
     }
