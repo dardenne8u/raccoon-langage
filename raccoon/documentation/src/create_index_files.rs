@@ -2,7 +2,6 @@ use std::fs::{self, File};
 use std::io::prelude::*;
 use std::path::Path;
 
-
 pub fn create_index_files() -> std::io::Result<()> {
     //Create an CSS file with the CSS content 
     let css_content=String::from("@font-face {\n  font-family: Aquire;\n    src: url(../public/fonts/Aquire.woff2);\n}\n\nbody {\n    font-family: \"Lato\", sans-serif;\n}\n\nh1 {\n    font-family: Aquire;\n    font-size: 30px;\n    padding-top: 20px;\n    padding-bottom: 15px;\n}\n\np {\n    margin: 2px;\n}\n\ntd {\n    padding: 2px 0px;\n}\n\nul {\n    padding-left: 1px;\n    list-style-type: none;\n}\n\n.main {\n    margin-left: 11rem;\n    font-size: 1rem;\n    padding: 0rem 9rem;\n}\n.sidenav {\n    height: 100%;\n    width: 180px;\n    position: fixed;\n    z-index: 1;\n    top: 0;\n    left: 0;\n    background-color: #a09f9f;\n    overflow-x: hidden;\n    padding-top: 20px;\n}\n\n.sidenav a {\n    padding: 6px 16px 6px 16px;\n    text-decoration: none;\n    font-size: 19px;\n    color: #000000;\n    display: block;\n    font-family: Aquire;\n}\n\n.sidenav a:hover {\n    color: #f1f1f1;\n}\n\n#search-bar {\n    width: 100% ;\n    margin: 10px 0px;\n    box-sizing: border-box;\n    border: 1px solid #ccc;\n    border-radius: 4px;\n    padding: 10px;\n}\n");
@@ -15,12 +14,12 @@ pub fn create_index_files() -> std::io::Result<()> {
     let mut js_file = File::create("./documentation/doc_local/script.js")?;
     js_file.write_all(js_content.as_bytes())?;
 
-    //Create an HTML file with the HTML content 
+    //Create an HTML file with the HTML content
     let html_content = base_html();
     let mut html_file = File::create("./documentation/doc_local/index.html")?;
     html_file.write_all(html_content.as_bytes())?;
 
-    println!("{}", html_content);
+    // println!("{}", html_content);
     Ok(())
 }
 
