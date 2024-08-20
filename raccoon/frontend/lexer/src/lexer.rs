@@ -168,18 +168,15 @@ impl<'a> Lexer<'a> {
 
             if word.contains('.') {
                 result = Ok(Token {
-                    token_kind: LiteralConstant(LiteralConstantType::Float {
-                        value: word.leak(),
-                    }),
+                    token_kind: LiteralConstant(LiteralConstantType::Float(word.leak(),
+                        )),
                     position_range: begin_position..self.current_position,
                     lexeme: ""
                 });
             }
             else {
                 result = Ok(Token {
-                    token_kind: LiteralConstant(LiteralConstantType::Integer {
-                        value: word.leak(),
-                    }),
+                    token_kind: LiteralConstant(LiteralConstantType::Integer(word.leak())),
                     position_range: begin_position..self.current_position,
                     lexeme: ""
                 });

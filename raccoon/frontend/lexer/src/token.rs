@@ -5,12 +5,8 @@ use crate::source_code::SourcePosition;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LiteralConstantType<'a> {
-    Integer {
-        value: &'a str,
-    },
-    Float {
-        value: &'a str,
-    },
+    Integer(&'a str),
+    Float(&'a str),
     Boolean(bool)
 }
 

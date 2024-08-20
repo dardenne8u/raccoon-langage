@@ -112,19 +112,31 @@ impl<'a> Parser<'a> {
                 let start = self.peek().position_range.start.clone();
                 self.move_to_significant();
 
+                match self.peek().clone().token_kind {
+                    LiteralConstant(constantType) => {
+                        match constantType {
+                            LiteralConstantType::Integer(val) => {
+
+                            }
+                            _ => continue
+                        }
+                    }
+                    _ => continue
+                }
 
                 self.move_to_significant();
                 if self.peek().token_kind == Punctuator(';') {
                     let end = self.peek().position_range.end.clone();
+
+
+
                     let statement = ReturnStatement {
                         expression: PositionWrapper{
                             position: start..end,
                             value: LiteralExpression(
                                 match self.peek_back().clone().token_kind {
                                     LiteralConstant(constantType) => constantType,
-                                    _ => LiteralConstantType::Integer {
-                                        value: "-1",
-                                    }
+                                    _ => LiteralConstantType::Integer("-1")
                                 }
                             ),
                         }
