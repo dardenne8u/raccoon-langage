@@ -15,6 +15,9 @@ pub enum Keyword {
     Function,
     While,
     For,
+    Var,
+    Const,
+    VariableType,
 
 
 }
@@ -26,6 +29,11 @@ lazy_static! {
         map.insert("f", Keyword::Function);
         map.insert("while", Keyword::While);
         map.insert("for", Keyword::For);
+        map.insert("var", Keyword::Var);
+        map.insert("const", Keyword::Const);
+        map.insert("int", Keyword::VariableType);
+        map.insert("float", Keyword::VariableType);
+        map.insert("double", Keyword::VariableType);
         map
     };
 

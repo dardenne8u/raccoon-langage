@@ -43,3 +43,12 @@ pub enum Type {
 }
 
 
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub enum VariableType {
+    #[default]
+    Void,
+    Integer,
+    Float,
+    Double,
+}
+
