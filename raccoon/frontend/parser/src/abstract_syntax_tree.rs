@@ -1,0 +1,45 @@
+use std::ops::Range;
+
+use lexer::source_code::SourcePosition;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PositionWrapper<T> {
+    pub position: Range<SourcePosition>,
+    pub value: T
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BinaryOperator {
+    Add,
+    Subtract,
+    Asterisk,
+    Slash,
+    Percent,
+    LessThan,
+    GreaterThan,
+    LessThanEqual,
+    GreaterThanEqual,
+    Equal,
+    NotEqual,
+    And,
+    Or,
+}
+
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnaryOperator {
+    Plus,
+    Minus,
+    LogicalNot,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Type {
+    Identifier(String),
+    Array {
+        element_type: Box<Type>,
+        size: usize,
+    },
+}
+
+

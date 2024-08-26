@@ -1,3 +1,10 @@
 [workspace]
 resolver = "2"
-members = ["codegen", "parser", "lsp", "documentation", "elf"]
+members = [
+    "codegen",
+    "elf",
+    "lsp",
+    "documentation",
+    "frontend/lexer",
+    "frontend/parser",
+]
