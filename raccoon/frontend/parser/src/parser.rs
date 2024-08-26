@@ -4,11 +4,11 @@ use lexer::lexer::Keyword::Return;
 use lexer::source_code::SourceCode;
 use lexer::token::{LiteralConstantType, Token, TokenKind};
 use lexer::token::TokenKind::{LiteralConstant, Punctuator};
-use crate::abstract_syntax_tree::PositionWrapper;
+use crate::abstract_syntax_tree::{BinaryOperator, PositionWrapper};
 use crate::declaration::Declaration;
 use crate::error::{Context, Error};
 use crate::expression::Expression;
-use crate::expression::Expression::{IdentifiedExpression, LiteralExpression};
+use crate::expression::Expression::{BinaryExpression, IdentifiedExpression, LiteralExpression};
 use crate::statement::Statement;
 use crate::statement::Statement::ReturnStatement;
 
@@ -119,55 +119,61 @@ impl<'a> Parser<'a> {
 
 
         while !matches!(self.peek().token_kind, TokenKind::EndOfFile) {
-            if self.peek().token_kind == TokenKind::Keyword(Keyword::Return) {
-                let start = self.peek().position_range.start.clone();
+            if self.peek().token_kind == TokenKind::Keyword(Return){
                 self.move_to_significant();
+                let mut expression = Default::default();
 
-                match self.peek().clone().token_kind {
-                    LiteralConstant(constantType) => {
-                        match constantType {
-                            LiteralConstantType::Integer(val) => {
-
-                            }
-                            _ => {
-                                let _ : Option<&str> = self.append_error(Error::UnexpectedToken {
-                                    context: Context::Program,
-                                    found_token: self.peek().clone(),
-                                    source_code: self.lexer.source_code,
-                                });
-                                continue;
-                            }
+                while !matches!(self.peek().token_kind, Punctuator(';')) {
+                    match self.peek().clone().token_kind {
+                        TokenKind::Identifier => {}
+                        LiteralConstant(value) => {
+                            expression = LiteralExpression(value);
                         }
-                    }
-                    _ => {
-                        let _ : Option<&str> = self.append_error(Error::UnexpectedToken {
-                            context: Context::Program,
-                            found_token: self.peek().clone(),
-                            source_code: self.lexer.source_code,
-                        });
-                        continue;
-                    }
-                }
-
-                self.move_to_significant();
-                if self.peek().token_kind == Punctuator(';') {
-                    let end = self.peek().position_range.end.clone();
-
-
-
-                    let statement = ReturnStatement {
-                        expression: PositionWrapper{
-                            position: start..end,
-                            value: LiteralExpression(
-                                match self.peek_back().clone().token_kind {
-                                    LiteralConstant(constantType) => constantType,
-                                    _ => LiteralConstantType::Integer("-1")
+                        Punctuator(value) => {
+                            self.move_to_significant();
+                            let next_token = self.peek();
+                            let rexpression = match next_token.clone().token_kind {
+                                LiteralConstant(value) => {
+                                        LiteralExpression(value)
                                 }
-                            ),
+                                _=> { Default::default()}
+                            };
+
+
+                            expression = BinaryExpression {
+                                left: Box::new(PositionWrapper {
+                                    position: Default::default(),
+                                    value: expression,
+                                }),
+                                operator: PositionWrapper { position: Default::default(), value: match value {
+                                    '+' => BinaryOperator::Add,
+                                    '-' => BinaryOperator::Subtract,
+                                    '*' => BinaryOperator::Asterisk,
+                                    '/' => BinaryOperator::Slash,
+                                    _ => { BinaryOperator::Add }
+                                } },
+                                right: Box::new(PositionWrapper {
+                                    position: Default::default(),
+                                    value: rexpression
+                                }),
+                            }
                         }
-                    };
-                    program.declarations.push(statement);
+                        _ => {
+
+                        }
+                    }
+
+                    self.move_to_significant();
                 }
+
+                let statement = ReturnStatement {
+                    expression: PositionWrapper {
+                        position: Default::default(),
+                        value: expression,
+                    }
+                };
+
+                program.declarations.push(statement);
             }
             self.move_to_significant();
         }
@@ -175,34 +181,6 @@ impl<'a> Parser<'a> {
         Some(program)
     }
 
-    pub fn parse_expression(&mut self) -> Result<Expression, Error> {
-        let mut expression: Expression = Default::default();
-        while self.peek().token_kind != Punctuator(';') {
-            let token = self.peek();
-
-            match token.clone().token_kind {
-                TokenKind::Identifier => {
-                    expression = IdentifiedExpression {
-                        identifier: PositionWrapper{
-                            position: token.clone().position_range,
-                            value: token.clone().lexeme.parse().unwrap()
-                        }
-                    }
-                }
-                LiteralConstant(constant) => {
-                    expression = LiteralExpression(constant)
-                }
-                Punctuator(char) => {
-
-                }
-                TokenKind::EndOfFile => {}
-                _ => {}
-            }
-
-            self.move_to_significant();
-        }
-        Ok(expression)
-    }
 
 
 }
