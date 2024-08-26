@@ -1,4 +1,4 @@
-use crate::abstract_syntax_tree::{ PositionWrapper};
+use crate::abstract_syntax_tree::{PositionWrapper, VariableType};
 use crate::expression::Expression;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -11,6 +11,7 @@ pub enum Statement<'a> {
     },
     VariableDeclarationStatement {
         identifier: PositionWrapper<String>,
+        variable_type : PositionWrapper<VariableType>,
         expression: PositionWrapper<Expression<'a>>,
     },
     IfStatement {

@@ -1,16 +1,15 @@
-use std::char::decode_utf16;
-use lexer::lexer::{Keyword, Lexer};
-use lexer::lexer::Keyword::Return;
+use lexer::lexer::{Lexer};
+use lexer::lexer::Keyword::{Const, Return, Var, VariableType};
 use lexer::source_code::SourceCode;
-use lexer::token::{LiteralConstantType, Token, TokenKind};
-use lexer::token::TokenKind::{LiteralConstant, Punctuator};
+use lexer::token::{Token, TokenKind};
+use lexer::token::TokenKind::{Keyword, LiteralConstant, Punctuator};
+use crate::abstract_syntax_tree;
 use crate::abstract_syntax_tree::{BinaryOperator, PositionWrapper};
-use crate::declaration::Declaration;
-use crate::error::{Context, Error};
+use crate::error::{Error};
 use crate::expression::Expression;
 use crate::expression::Expression::{BinaryExpression, IdentifiedExpression, LiteralExpression};
 use crate::statement::Statement;
-use crate::statement::Statement::ReturnStatement;
+use crate::statement::Statement::{ReturnStatement, VariableDeclarationStatement};
 
 pub struct Parser<'a> {
     lexer: Lexer<'a>,
@@ -125,7 +124,13 @@ impl<'a> Parser<'a> {
 
                 while !matches!(self.peek().token_kind, Punctuator(';')) {
                     match self.peek().clone().token_kind {
-                        TokenKind::Identifier => {}
+                        TokenKind::Identifier => {
+                            expression = IdentifiedExpression {
+                                identifier: PositionWrapper {
+                                    position: Default::default(),
+                                    value: self.peek().lexeme.parse().unwrap()
+                                } }
+                        }
                         LiteralConstant(value) => {
                             expression = LiteralExpression(value);
                         }
@@ -173,6 +178,114 @@ impl<'a> Parser<'a> {
                     }
                 };
 
+                program.declarations.push(statement);
+            }
+            else if self.peek().token_kind == Keyword(Var) || self.peek().token_kind == Keyword(Const) {
+                self.move_to_significant();
+
+                if self.peek().token_kind != TokenKind::Identifier {
+                    // Error identifier expected
+                    continue;
+                }
+                let name : String = self.peek().lexeme.parse().unwrap();
+
+                self.move_to_significant();
+                if self.peek().token_kind != Punctuator(':') {
+                    // Error token unexpected
+                    continue;
+                }
+
+                self.move_to_significant();
+                let mut variable_type: abstract_syntax_tree::VariableType = Default::default();
+                if self.peek().token_kind != Keyword(VariableType) {
+                    // Error type not declared
+                    continue;
+                }
+                let lexeme : String = self.peek().lexeme.parse().unwrap();
+                variable_type = match lexeme.as_str() {
+                    "int" => abstract_syntax_tree::VariableType::Integer,
+                    "float" => abstract_syntax_tree::VariableType::Float,
+                    "double" => abstract_syntax_tree::VariableType::Double,
+                    _ => {
+                        // Unexpected variable type
+                        continue;
+                    }
+                };
+
+
+                self.move_to_significant();
+                if self.peek().token_kind != Punctuator('=') {
+                    // Error assignation expected
+                    continue;
+                }
+
+                self.move_to_significant();
+                let mut expression: Expression = Default::default();
+                while !matches!(self.peek().token_kind, Punctuator(';')) {
+                    match self.peek().clone().token_kind {
+                        TokenKind::Identifier => {
+                            expression = IdentifiedExpression {
+                                identifier: PositionWrapper {
+                                    position: Default::default(),
+                                    value: self.peek().lexeme.parse().unwrap()
+                                } }
+                        }
+                        LiteralConstant(value) => {
+                            expression = LiteralExpression(value);
+                        }
+                        Punctuator(value) => {
+                            self.move_to_significant();
+                            let next_token = self.peek();
+                            let rexpression = match next_token.clone().token_kind {
+                                LiteralConstant(value) => {
+                                    LiteralExpression(value)
+                                }
+                                _=> { Default::default()}
+                            };
+
+
+                            expression = BinaryExpression {
+                                left: Box::new(PositionWrapper {
+                                    position: Default::default(),
+                                    value: expression,
+                                }),
+                                operator: PositionWrapper { position: Default::default(), value: match value {
+                                    '+' => BinaryOperator::Add,
+                                    '-' => BinaryOperator::Subtract,
+                                    '*' => BinaryOperator::Asterisk,
+                                    '/' => BinaryOperator::Slash,
+                                    _ => { BinaryOperator::Add }
+                                } },
+                                right: Box::new(PositionWrapper {
+                                    position: Default::default(),
+                                    value: rexpression
+                                }),
+                            }
+                        }
+                        _ => {
+
+                        }
+                    }
+
+                    self.move_to_significant();
+                }
+
+
+                let mut statement = VariableDeclarationStatement {
+                    identifier: PositionWrapper {
+                        position: Default::default(),
+                        value: name,
+                    },
+
+                    variable_type: PositionWrapper {
+                        position: Default::default(),
+                        value: variable_type,
+                    },
+                    expression: PositionWrapper {
+                        position: Default::default(),
+                        value: expression,
+                    },
+                };
                 program.declarations.push(statement);
             }
             self.move_to_significant();
