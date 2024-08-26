@@ -1,3 +1,4 @@
+use super::writer::Elf;
 use std::str::from_utf8;
 
 use super::symbol::{Binding, Type};
@@ -24,6 +25,27 @@ pub fn get_shstr_offset(index: usize, strtab: &[&str]) -> u64 {
     strtab[..index]
         .iter()
         .fold(0, |sum, str| sum + str.len() as u64 + 1)
+}
+
+pub fn get_section_index(elf: &Elf, name: &str) -> usize {
+    for i in 0..elf.shstrtab.len() {
+        let s = elf.shstrtab[i];
+        if s == name {
+            return i;
+        }
+    }
+    0
+}
+
+pub fn get_next_align(offset: u64, alignment: u64) -> u64 {
+    if offset % alignment == 0 {
+        return offset;
+    }
+    let mut i = 1;
+    while i < offset {
+        i *= 2;
+    }
+    i
 }
 
 pub fn get_str_offset(index: usize, strtab: &[&str]) -> u64 {

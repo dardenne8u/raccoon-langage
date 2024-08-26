@@ -14,10 +14,10 @@ fn hello() {
     assert_eq!(data.len(), 0x6);
 
     let mut w = Elf::new();
-    w.new_fh(1, 0, 0, 0x40);
-    w.new_shstrtab_sh(0, 0x246);
-    w.new_progdata_sh(".text", &text, 0x6, 0, 0x200, 0x40);
-    w.new_progdata_sh(".data", data, 0x3, 0, 0x240, 0x40);
+    w.new_fh(1, 0, 0);
+    w.new_shstrtab_sh(0);
+    w.new_progdata_sh(".text", &text, 0x6, 0, 0x40);
+    w.new_progdata_sh(".data", data, 0x3, 0, 0x40);
     let buf = w.write();
     //assert_eq!(buf.len(), 64 + 4 * 64 + 1 + ".shstrtab".len() + 1);
     //assert_eq!(w.shstrtab, ["", ".shstrtab", ".text", ".data"]);

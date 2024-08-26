@@ -1,4 +1,6 @@
-use super::utils::{get_str_offset, get_sym_info};
+use crate::utils::get_section_index;
+
+use super::utils::get_sym_info;
 use super::write::Write;
 use super::writer::Elf;
 
@@ -47,18 +49,12 @@ impl<'a, 'b> Symbol {
         sym_type: Type,
         binding: Binding,
     ) {
-        match name {
-            Some(name) => {
-                w.strtab.push(name);
-            }
-            None => w.strtab.push(""),
-        }
-        let index = w.sym_list.len();
         w.sym_list.push(Symbol {
             st_name: match name {
-                Some(_) => {
-                    let str_offset = get_str_offset(index, &w.strtab);
-                    str_offset as u32
+                Some(name) => {
+                    w.strtab.push(name);
+                    let index = w.strtab.len() - 1;
+                    index as u32
                 }
                 None => 0,
             },
@@ -68,6 +64,10 @@ impl<'a, 'b> Symbol {
             st_value: 0,
             st_size: 0,
         });
+        let symtab_ndx = get_section_index(w, ".symtab");
+        if binding == Binding::Global && w.sh_list[symtab_ndx].sh_info == 0 {
+            w.sh_list[symtab_ndx].sh_info = w.sym_list.len() as u32 - 1;
+        }
     }
 }
 
