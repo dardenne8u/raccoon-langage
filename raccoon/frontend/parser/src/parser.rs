@@ -6,8 +6,9 @@ use lexer::token::{LiteralConstantType, Token, TokenKind};
 use lexer::token::TokenKind::{LiteralConstant, Punctuator};
 use crate::abstract_syntax_tree::PositionWrapper;
 use crate::declaration::Declaration;
-use crate::error::Error;
-use crate::expression::Expression::LiteralExpression;
+use crate::error::{Context, Error};
+use crate::expression::Expression;
+use crate::expression::Expression::{IdentifiedExpression, LiteralExpression};
 use crate::statement::Statement;
 use crate::statement::Statement::ReturnStatement;
 
@@ -101,6 +102,16 @@ impl<'a> Parser<'a> {
         None
     }
 
+    pub fn have_error(&mut self) -> bool {
+        self.accumulated_errors.len() > 0
+    }
+
+    pub fn print_error(&mut self) {
+        for error in self.accumulated_errors.clone() {
+            println!("{:?}", error);
+        }
+    }
+
     pub fn parse_program(&mut self) -> Option<Program<'a>> {
         let mut program = Program {
             declarations: Vec::new()
@@ -118,10 +129,24 @@ impl<'a> Parser<'a> {
                             LiteralConstantType::Integer(val) => {
 
                             }
-                            _ => continue
+                            _ => {
+                                let _ : Option<&str> = self.append_error(Error::UnexpectedToken {
+                                    context: Context::Program,
+                                    found_token: self.peek().clone(),
+                                    source_code: self.lexer.source_code,
+                                });
+                                continue;
+                            }
                         }
                     }
-                    _ => continue
+                    _ => {
+                        let _ : Option<&str> = self.append_error(Error::UnexpectedToken {
+                            context: Context::Program,
+                            found_token: self.peek().clone(),
+                            source_code: self.lexer.source_code,
+                        });
+                        continue;
+                    }
                 }
 
                 self.move_to_significant();
@@ -149,6 +174,36 @@ impl<'a> Parser<'a> {
 
         Some(program)
     }
+
+    pub fn parse_expression(&mut self) -> Result<Expression, Error> {
+        let mut expression: Expression = Default::default();
+        while self.peek().token_kind != Punctuator(';') {
+            let token = self.peek();
+
+            match token.clone().token_kind {
+                TokenKind::Identifier => {
+                    expression = IdentifiedExpression {
+                        identifier: PositionWrapper{
+                            position: token.clone().position_range,
+                            value: token.clone().lexeme.parse().unwrap()
+                        }
+                    }
+                }
+                LiteralConstant(constant) => {
+                    expression = LiteralExpression(constant)
+                }
+                Punctuator(char) => {
+
+                }
+                TokenKind::EndOfFile => {}
+                _ => {}
+            }
+
+            self.move_to_significant();
+        }
+        Ok(expression)
+    }
+
 
 }
 

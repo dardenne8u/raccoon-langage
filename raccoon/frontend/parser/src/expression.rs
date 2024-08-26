@@ -1,8 +1,10 @@
 use lexer::token::LiteralConstantType;
 use crate::abstract_syntax_tree::{BinaryOperator, PositionWrapper, UnaryOperator};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum Expression<'a> {
+    #[default]
+    NoneExpression,
     BinaryExpression {
         left: Box<PositionWrapper<Expression<'a>>>,
         operator: PositionWrapper<BinaryOperator>,
