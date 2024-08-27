@@ -106,9 +106,7 @@ impl LanguageServer for Backend {
                     .show_message(MessageType::INFO, "file saved!")
                     .await;
             }
-            Err(_) => {
-                // gérer l'erreur de lecture du fichier si nécessaire
-            }
+            Err(e) => self.client.show_message(MessageType::ERROR, e).await,
         }
     }
 
