@@ -8,52 +8,44 @@ async function loadContent(page) {
         link.href = "index.html";
 
         // Create the return arrow element
-        const img1 = document.createElement("img");
-        img1.src = "../public/assets/return.png";
-        img1.alt = "return";
+        const img1 = document.createElement('img');
+        img1.src = '../public/assets/return.png';
+        img1.alt = 'return';
         img1.width = 30;
-        img1.style.marginTop = "3.8rem";
-        img1.style.marginRight = "1.2rem";
+        img1.style.marginTop = '3.8rem';
+        img1.style.marginRight = '1.2rem';
 
         // Append arrow element to link element
         link.appendChild(img1);
 
         // Set the innerHTML content for mainContent
-        const mainContent = document.getElementById("main-content");
+        const mainContent = document.getElementById('main-content');
         mainContent.innerHTML = content;
 
         // Prepend the link element to the main content
         mainContent.insertBefore(link, mainContent.firstChild);
-        mainContent.style.display = "flex";
+        mainContent.style.display = 'flex';
 
-        // Create a new div to contain the path
-        const pathDiv = document.createElement("div");
-        pathDiv.id = "path"; // Set a specific id for the div
-
-        // Create the p element to display the path
+        // Set the innerHTML content for path
         const path = document.createElement("p");
         path.innerHTML = "./" + page;
 
-        // Append the p element to the div
-        pathDiv.appendChild(path);
-
-        // Get the element with the corresponding page ID
         const pageId = document.getElementById(page);
+        pageId.insertBefore(path, pageId.firstChild);
 
-        // Insert the div containing the path before the first child of pageId
-        pageId.insertBefore(pathDiv, pageId.firstChild);
-    } catch (error) {
-        console.error("Error loading content:", error);
+   } catch (error) {
+        console.error('Error loading content:', error);
     }
 }
+
 
 async function searchFunction() {
     // Declare variables
     var input, filter, mainContent, divs, h1, p, table, i, txtValue;
-    input = document.getElementById("search-bar");
+    input = document.getElementById('search-bar');
     filter = input.value.toLowerCase();
     mainContent = document.getElementById("main-content");
-    divs = mainContent.getElementsByTagName("div");
+    divs = mainContent.getElementsByTagName('div');
 
     // Loop through all div elements and hide those who don't match the search query
     for (i = 0; i < divs.length; i++) {
@@ -83,3 +75,4 @@ async function searchFunction() {
         }
     }
 }
+    
