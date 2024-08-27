@@ -1,18 +1,20 @@
-/*
-@name add
-@return result
-@param 1 number
-@param 2 number
-@example 
-f add (a, b) :int {
-  result = a + b;
-}
-*/
-f 
+ * @name Maths
+ * @desc some basic operations
+ */
+class Maths {
+    f add(a, b) :int {
+        result = a + b;
+    }
+    
+    f subtract(a, b) :int {
+        result = a - b;
+    }
 
-                                                            
-/*
-@name maths
-@desc some basic operation
-*/
-class Maths
+    f multiply(a, b) :int {
+        result = a * b;
+    }
+
+    f divide(a, b) :int {
+        result = a / b;
+    }
+}
