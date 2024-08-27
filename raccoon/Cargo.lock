@@ -196,6 +196,8 @@ dependencies = [
  "elf",
  "hex",
  "iced-x86",
+ "lexer",
+ "parser",
 ]
 
 [[package]]

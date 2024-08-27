@@ -6,8 +6,8 @@ use lazy_static::lazy_static;
 
 use crate::error::Error;
 use crate::source_code::{SourceCode, SourcePosition};
-use crate::token::{LiteralConstantType, Token, TokenKind};
 use crate::token::TokenKind::*;
+use crate::token::{LiteralConstantType, Token, TokenKind};
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Keyword {
@@ -18,8 +18,6 @@ pub enum Keyword {
     Var,
     Const,
     VariableType,
-
-
 }
 
 lazy_static! {
@@ -36,12 +34,8 @@ lazy_static! {
         map.insert("double", Keyword::VariableType);
         map
     };
-
-    static ref PUNCTUATOR: Vec<char> = {
-        vec![
-            '(',')','[',']','{','}',';',',',':','-','=','+'
-        ]
-    };
+    static ref PUNCTUATOR: Vec<char> =
+        vec!['(', ')', '[', ']', '{', '}', ';', ',', ':', '-', '=', '+'];
 }
 
 pub struct Lexer<'a> {
@@ -53,7 +47,7 @@ pub struct Lexer<'a> {
 impl<'a> Lexer<'a> {
     pub fn new(source_code: &'a SourceCode) -> Self {
         Self {
-            source_code: source_code.clone(),
+            source_code,
             chars: source_code.source_code.char_indices().peekable(),
             current_position: Default::default(),
         }
@@ -79,7 +73,7 @@ impl<'a> Lexer<'a> {
     fn peek(&mut self) -> char {
         match self.chars.peek() {
             Some(char) => char.1,
-            None => char::default()
+            None => char::default(),
         }
     }
 
@@ -87,7 +81,7 @@ impl<'a> Lexer<'a> {
         let begin_position = self.current_position;
         let mut char = self.peek();
         let mut word = String::new();
-        let result :Result<Token<'a>, Error<'a>>;
+        let result: Result<Token<'a>, Error<'a>>;
 
         if char == '\n' {
             self.next();
@@ -96,22 +90,20 @@ impl<'a> Lexer<'a> {
 
         if char == char::default() {
             result = Ok(Token {
-                    token_kind: EndOfFile,
-                    position_range: begin_position..self.current_position,
-                    lexeme: "EOF"
+                token_kind: EndOfFile,
+                position_range: begin_position..self.current_position,
+                lexeme: "EOF",
             });
-        }
-        else if char == ' ' {
+        } else if char == ' ' {
             while self.peek() == ' ' {
                 self.next();
             }
             result = Ok(Token {
                 token_kind: Space,
                 position_range: begin_position..self.current_position,
-                lexeme: " "
+                lexeme: " ",
             });
-        }
-        else if char == '/' {
+        } else if char == '/' {
             self.next();
             if self.peek() == '/' {
                 while self.peek() != '\n' {
@@ -121,7 +113,7 @@ impl<'a> Lexer<'a> {
                 result = Ok(Token {
                     token_kind: Comment,
                     position_range: begin_position..self.current_position,
-                    lexeme: ""
+                    lexeme: "",
                 });
             } else if self.peek() == '*' {
                 let mut in_comment = true;
@@ -134,7 +126,6 @@ impl<'a> Lexer<'a> {
                         }
                     }
                     self.next();
-
                 }
 
                 if in_comment && self.peek() == char::default() {
@@ -142,33 +133,28 @@ impl<'a> Lexer<'a> {
                         multiline_comment_position: begin_position,
                         source_reference: self.source_code,
                     });
-                }
-                else {
+                } else {
                     result = Ok(Token {
                         token_kind: TokenKind::Comment,
                         position_range: begin_position..self.current_position,
-                        lexeme: char.to_string().leak()
+                        lexeme: char.to_string().leak(),
                     })
                 }
-            }
-            else {
+            } else {
                 result = Ok(Token {
                     token_kind: TokenKind::Punctuator(char),
                     position_range: begin_position..self.current_position,
-                    lexeme: char.to_string().leak()
+                    lexeme: char.to_string().leak(),
                 });
             }
-
-        }
-        else if PUNCTUATOR.contains(&char) {
+        } else if PUNCTUATOR.contains(&char) {
             self.next();
-            result = Ok(Token{
+            result = Ok(Token {
                 token_kind: Punctuator(char),
                 position_range: begin_position..self.current_position,
-                lexeme: char.to_string().leak()
+                lexeme: char.to_string().leak(),
             });
-        }
-        else if char.is_digit(10) {
+        } else if char.is_digit(10) {
             while self.peek().is_digit(10) || self.peek() == '.' {
                 word.push(self.peek());
                 self.next();
@@ -176,23 +162,23 @@ impl<'a> Lexer<'a> {
 
             if word.contains('.') {
                 result = Ok(Token {
-                    token_kind: LiteralConstant(LiteralConstantType::Float(word.leak(),
-                        )),
+                    token_kind: LiteralConstant(LiteralConstantType::Float(word.leak())),
                     position_range: begin_position..self.current_position,
-                    lexeme: ""
+                    lexeme: "",
                 });
-            }
-            else {
+            } else {
                 result = Ok(Token {
                     token_kind: LiteralConstant(LiteralConstantType::Integer(word.leak())),
                     position_range: begin_position..self.current_position,
-                    lexeme: ""
+                    lexeme: "",
                 });
             }
-
-        }
-        else {
-            while self.peek() != ' ' && self.peek() != '\n' && self.peek() != char::default() && !PUNCTUATOR.contains(&self.peek()){
+        } else {
+            while self.peek() != ' '
+                && self.peek() != '\n'
+                && self.peek() != char::default()
+                && !PUNCTUATOR.contains(&self.peek())
+            {
                 word.push(self.peek());
                 self.next();
             }
@@ -200,18 +186,16 @@ impl<'a> Lexer<'a> {
                 result = Ok(Token {
                     token_kind: Keyword(KEYWORD.get(&word.as_str()).unwrap().clone()),
                     position_range: begin_position..self.current_position,
-                    lexeme: word.leak()
+                    lexeme: word.leak(),
                 });
-            }
-            else {
+            } else {
                 result = Ok(Token {
                     token_kind: Identifier,
                     position_range: begin_position..self.current_position,
-                    lexeme: word.leak()
+                    lexeme: word.leak(),
                 });
             }
         }
-
 
         result
     }

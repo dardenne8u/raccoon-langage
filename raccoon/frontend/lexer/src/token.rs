@@ -1,13 +1,12 @@
-use std::ops::Range;
-use crate::error::Error;
 use crate::lexer::Keyword;
 use crate::source_code::SourcePosition;
+use std::ops::Range;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LiteralConstantType<'a> {
     Integer(&'a str),
     Float(&'a str),
-    Boolean(bool)
+    Boolean(bool),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,5 +34,4 @@ impl<'a> Token<'a> {
             _ => true,
         }
     }
-
 }

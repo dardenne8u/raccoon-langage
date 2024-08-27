@@ -8,3 +8,5 @@ clap = { version = "4.5.7", features = ["derive"] }
 hex = "0.4.3"
 iced-x86 = { version = "1.21.0", features = ["code_asm"] }
 elf = { path = "../elf" }
+parser = { path = "../frontend/parser/" }
+lexer = { path = "../frontend/lexer/" }

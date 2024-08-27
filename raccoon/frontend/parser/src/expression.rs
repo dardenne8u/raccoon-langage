@@ -1,5 +1,5 @@
-use lexer::token::LiteralConstantType;
 use crate::abstract_syntax_tree::{BinaryOperator, PositionWrapper, UnaryOperator};
+use lexer::token::LiteralConstantType;
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum Expression<'a> {
@@ -8,12 +8,12 @@ pub enum Expression<'a> {
     BinaryExpression {
         left: Box<PositionWrapper<Expression<'a>>>,
         operator: PositionWrapper<BinaryOperator>,
-        right: Box<PositionWrapper<Expression<'a>>>
+        right: Box<PositionWrapper<Expression<'a>>>,
     },
 
     UnaryExpression {
         operator: PositionWrapper<UnaryOperator>,
-        operand: Box<PositionWrapper<Expression<'a>>>
+        operand: Box<PositionWrapper<Expression<'a>>>,
     },
 
     LiteralExpression(LiteralConstantType<'a>),
@@ -24,6 +24,6 @@ pub enum Expression<'a> {
 
     FunctionCallExpression {
         function_name: PositionWrapper<String>,
-        arguments: Vec<PositionWrapper<Expression<'a>>>
-    }
+        arguments: Vec<PositionWrapper<Expression<'a>>>,
+    },
 }

@@ -1,9 +1,9 @@
-mod abstract_syntax_tree;
-mod declaration;
-mod statement;
-mod expression;
-mod error;
-mod parser;
+pub mod abstract_syntax_tree;
+pub mod declaration;
+pub mod error;
+pub mod expression;
+pub mod parser;
+pub mod statement;
 
 pub fn add(left: usize, right: usize) -> usize {
     left + right

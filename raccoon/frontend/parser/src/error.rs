@@ -6,7 +6,7 @@ use lexer::token::Token;
 pub enum Context {
     Program,
     Statement,
-    Expression
+    Expression,
 }
 
 #[derive(Debug, Clone)]
@@ -19,16 +19,16 @@ pub enum Error<'a> {
     },
     IdentifierExpected {
         found_token: Token<'a>,
-        source_reference: &'a SourceCode
+        source_reference: &'a SourceCode,
     },
     PunctuatorExpected {
         expected_punctuator: char,
         found_token: Token<'a>,
-        source_reference: &'a SourceCode
+        source_reference: &'a SourceCode,
     },
     UnexpectedToken {
         context: Context,
         found_token: Token<'a>,
-        source_code: &'a SourceCode
-    }
+        source_code: &'a SourceCode,
+    },
 }

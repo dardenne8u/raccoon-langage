@@ -1,15 +1,15 @@
-use lexer::lexer::{Lexer};
-use lexer::lexer::Keyword::{Const, Return, Var, VariableType};
-use lexer::source_code::SourceCode;
-use lexer::token::{Token, TokenKind};
-use lexer::token::TokenKind::{Keyword, LiteralConstant, Punctuator};
 use crate::abstract_syntax_tree;
 use crate::abstract_syntax_tree::{BinaryOperator, PositionWrapper};
-use crate::error::{Error};
+use crate::error::Error;
 use crate::expression::Expression;
 use crate::expression::Expression::{BinaryExpression, IdentifiedExpression, LiteralExpression};
 use crate::statement::Statement;
 use crate::statement::Statement::{ReturnStatement, VariableDeclarationStatement};
+use lexer::lexer::Keyword::{Const, Return, Var, VariableType};
+use lexer::lexer::Lexer;
+use lexer::source_code::SourceCode;
+use lexer::token::TokenKind::{Keyword, LiteralConstant, Punctuator};
+use lexer::token::{Token, TokenKind};
 
 pub struct Parser<'a> {
     lexer: Lexer<'a>,
@@ -17,7 +17,7 @@ pub struct Parser<'a> {
     accumulated_tokens: Vec<Token<'a>>,
     accumulated_errors: Vec<Error<'a>>,
     current_position: usize,
-    produce_errors: bool
+    produce_errors: bool,
 }
 
 impl<'a> Parser<'a> {
@@ -49,9 +49,8 @@ impl<'a> Parser<'a> {
         }
     }
 
-
     pub(crate) fn next(&mut self) -> &Token<'a> {
-        if self.current_position == self.accumulated_tokens.len() -1 {
+        if self.current_position == self.accumulated_tokens.len() - 1 {
             let new_token;
             loop {
                 match self.lexer.lex() {
@@ -65,12 +64,11 @@ impl<'a> Parser<'a> {
                 }
             }
             self.accumulated_tokens.push(new_token);
-        }
-        else if self.current_position >= self.accumulated_tokens.len() {
+        } else if self.current_position >= self.accumulated_tokens.len() {
             panic!("current position is greater than or equal the length of the accumulated tokens")
         }
         self.current_position += 1;
-        &self.accumulated_tokens[self.current_position -1]
+        &self.accumulated_tokens[self.current_position - 1]
     }
 
     pub(crate) fn move_to_significant(&mut self) {
@@ -80,18 +78,18 @@ impl<'a> Parser<'a> {
         }
     }
 
-    pub(crate) fn next_significant(&mut self) -> &Token<'a> {
-        self.move_to_significant();
-        self.next()
-    }
+    // pub(crate) fn next_significant(&mut self) -> &Token<'a> {
+    //     self.move_to_significant();
+    //     self.next()
+    // }
 
     fn peek(&self) -> &Token<'a> {
         &self.accumulated_tokens[self.current_position]
     }
 
-    fn peek_back(&self) -> &Token<'a> {
-        &self.accumulated_tokens[self.current_position - 1]
-    }
+    // fn peek_back(&self) -> &Token<'a> {
+    //     &self.accumulated_tokens[self.current_position - 1]
+    // }
 
     #[must_use]
     pub fn append_error<T>(&mut self, error: Error<'a>) -> Option<T> {
@@ -113,12 +111,11 @@ impl<'a> Parser<'a> {
 
     pub fn parse_program(&mut self) -> Option<Program<'a>> {
         let mut program = Program {
-            declarations: Vec::new()
+            declarations: Vec::new(),
         };
 
-
         while !matches!(self.peek().token_kind, TokenKind::EndOfFile) {
-            if self.peek().token_kind == TokenKind::Keyword(Return){
+            if self.peek().token_kind == TokenKind::Keyword(Return) {
                 self.move_to_significant();
                 let mut expression = Default::default();
 
@@ -128,8 +125,9 @@ impl<'a> Parser<'a> {
                             expression = IdentifiedExpression {
                                 identifier: PositionWrapper {
                                     position: Default::default(),
-                                    value: self.peek().lexeme.parse().unwrap()
-                                } }
+                                    value: self.peek().lexeme.parse().unwrap(),
+                                },
+                            }
                         }
                         LiteralConstant(value) => {
                             expression = LiteralExpression(value);
@@ -138,34 +136,32 @@ impl<'a> Parser<'a> {
                             self.move_to_significant();
                             let next_token = self.peek();
                             let rexpression = match next_token.clone().token_kind {
-                                LiteralConstant(value) => {
-                                        LiteralExpression(value)
-                                }
-                                _=> { Default::default()}
+                                LiteralConstant(value) => LiteralExpression(value),
+                                _ => Default::default(),
                             };
-
 
                             expression = BinaryExpression {
                                 left: Box::new(PositionWrapper {
                                     position: Default::default(),
                                     value: expression,
                                 }),
-                                operator: PositionWrapper { position: Default::default(), value: match value {
-                                    '+' => BinaryOperator::Add,
-                                    '-' => BinaryOperator::Subtract,
-                                    '*' => BinaryOperator::Asterisk,
-                                    '/' => BinaryOperator::Slash,
-                                    _ => { BinaryOperator::Add }
-                                } },
+                                operator: PositionWrapper {
+                                    position: Default::default(),
+                                    value: match value {
+                                        '+' => BinaryOperator::Add,
+                                        '-' => BinaryOperator::Subtract,
+                                        '*' => BinaryOperator::Asterisk,
+                                        '/' => BinaryOperator::Slash,
+                                        _ => BinaryOperator::Add,
+                                    },
+                                },
                                 right: Box::new(PositionWrapper {
                                     position: Default::default(),
-                                    value: rexpression
+                                    value: rexpression,
                                 }),
                             }
                         }
-                        _ => {
-
-                        }
+                        _ => {}
                     }
 
                     self.move_to_significant();
@@ -175,19 +171,20 @@ impl<'a> Parser<'a> {
                     expression: PositionWrapper {
                         position: Default::default(),
                         value: expression,
-                    }
+                    },
                 };
 
                 program.declarations.push(statement);
-            }
-            else if self.peek().token_kind == Keyword(Var) || self.peek().token_kind == Keyword(Const) {
+            } else if self.peek().token_kind == Keyword(Var)
+                || self.peek().token_kind == Keyword(Const)
+            {
                 self.move_to_significant();
 
                 if self.peek().token_kind != TokenKind::Identifier {
                     // Error identifier expected
                     continue;
                 }
-                let name : String = self.peek().lexeme.parse().unwrap();
+                let name: String = self.peek().lexeme.parse().unwrap();
 
                 self.move_to_significant();
                 if self.peek().token_kind != Punctuator(':') {
@@ -196,13 +193,12 @@ impl<'a> Parser<'a> {
                 }
 
                 self.move_to_significant();
-                let mut variable_type: abstract_syntax_tree::VariableType = Default::default();
                 if self.peek().token_kind != Keyword(VariableType) {
                     // Error type not declared
                     continue;
                 }
-                let lexeme : String = self.peek().lexeme.parse().unwrap();
-                variable_type = match lexeme.as_str() {
+                let lexeme: String = self.peek().lexeme.parse().unwrap();
+                let variable_type = match lexeme.as_str() {
                     "int" => abstract_syntax_tree::VariableType::Integer,
                     "float" => abstract_syntax_tree::VariableType::Float,
                     "double" => abstract_syntax_tree::VariableType::Double,
@@ -211,7 +207,6 @@ impl<'a> Parser<'a> {
                         continue;
                     }
                 };
-
 
                 self.move_to_significant();
                 if self.peek().token_kind != Punctuator('=') {
@@ -227,8 +222,9 @@ impl<'a> Parser<'a> {
                             expression = IdentifiedExpression {
                                 identifier: PositionWrapper {
                                     position: Default::default(),
-                                    value: self.peek().lexeme.parse().unwrap()
-                                } }
+                                    value: self.peek().lexeme.parse().unwrap(),
+                                },
+                            }
                         }
                         LiteralConstant(value) => {
                             expression = LiteralExpression(value);
@@ -237,41 +233,38 @@ impl<'a> Parser<'a> {
                             self.move_to_significant();
                             let next_token = self.peek();
                             let rexpression = match next_token.clone().token_kind {
-                                LiteralConstant(value) => {
-                                    LiteralExpression(value)
-                                }
-                                _=> { Default::default()}
+                                LiteralConstant(value) => LiteralExpression(value),
+                                _ => Default::default(),
                             };
-
 
                             expression = BinaryExpression {
                                 left: Box::new(PositionWrapper {
                                     position: Default::default(),
                                     value: expression,
                                 }),
-                                operator: PositionWrapper { position: Default::default(), value: match value {
-                                    '+' => BinaryOperator::Add,
-                                    '-' => BinaryOperator::Subtract,
-                                    '*' => BinaryOperator::Asterisk,
-                                    '/' => BinaryOperator::Slash,
-                                    _ => { BinaryOperator::Add }
-                                } },
+                                operator: PositionWrapper {
+                                    position: Default::default(),
+                                    value: match value {
+                                        '+' => BinaryOperator::Add,
+                                        '-' => BinaryOperator::Subtract,
+                                        '*' => BinaryOperator::Asterisk,
+                                        '/' => BinaryOperator::Slash,
+                                        _ => BinaryOperator::Add,
+                                    },
+                                },
                                 right: Box::new(PositionWrapper {
                                     position: Default::default(),
-                                    value: rexpression
+                                    value: rexpression,
                                 }),
                             }
                         }
-                        _ => {
-
-                        }
+                        _ => {}
                     }
 
                     self.move_to_significant();
                 }
 
-
-                let mut statement = VariableDeclarationStatement {
+                let statement = VariableDeclarationStatement {
                     identifier: PositionWrapper {
                         position: Default::default(),
                         value: name,
@@ -293,12 +286,9 @@ impl<'a> Parser<'a> {
 
         Some(program)
     }
-
-
-
 }
 
 #[derive(Debug)]
 pub struct Program<'a> {
-    declarations: Vec<Statement<'a>>
+    pub declarations: Vec<Statement<'a>>,
 }

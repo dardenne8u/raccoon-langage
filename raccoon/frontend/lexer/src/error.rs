@@ -14,7 +14,5 @@ pub enum Error<'a> {
 }
 
 impl<'a> Error<'a> {
-    pub fn print_error(&self) {
-
-    }
+    pub fn print_error(&self) {}
 }

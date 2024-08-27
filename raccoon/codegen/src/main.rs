@@ -1,10 +1,16 @@
 use clap::Parser;
-use codegen::assembler::*;
+use codegen::assembler::{eval_float, eval_int, nasm_assemble, Float, Integer, Litteral, Stack};
 use elf::{
     symbol::{Binding, Symbol, Type},
     writer::Elf,
 };
-use std::fs;
+use iced_x86::code_asm::*;
+use lexer::source_code::SourceCode;
+use parser::{
+    abstract_syntax_tree::VariableType, parser::Parser as RaccoonParser,
+    statement::Statement::VariableDeclarationStatement,
+};
+use std::{fs, ops::Deref};
 
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
@@ -18,8 +24,54 @@ struct Args {
     file: String,
 }
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
+
+    let content = fs::read_to_string("./test.rc").expect("File not found!");
+    let binding = SourceCode {
+        source_code: content.clone(),
+        source_name: "test.rc".to_string(),
+        new_line_ranges: vec![],
+    };
+    let mut parser = RaccoonParser::new(&binding);
+    let mut a = CodeAssembler::new(64).unwrap();
+
+    let prog = parser.parse_program().expect("Failed to parse something!");
+    if parser.have_error() {
+        parser.print_error();
+    }
+
+    let mut stack = Stack::new();
+
+    for statement in prog.declarations {
+        println!("{:?}\n", statement);
+        match statement {
+            VariableDeclarationStatement {
+                identifier,
+                variable_type,
+                expression,
+            } => {
+                let identifier = identifier.unwrap();
+                let vtype = variable_type.unwrap();
+                let expression = expression.unwrap();
+
+                match vtype {
+                    VariableType::Integer => {
+                        let val = Integer::new(&identifier, eval_int(expression));
+                        println!("{:?}\n", val);
+                        stack.push(Box::new(val.clone()));
+                        a.push(val.value)?;
+                    }
+                    VariableType::Float => {
+                        let val = Float::new(&identifier, eval_float(expression));
+                        stack.push(Box::new(val));
+                    }
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
 
     if !args.experimental {
         nasm_assemble(&args.file, &args.output);
@@ -50,4 +102,5 @@ fn main() {
 
         fs::write(&args.file, buf).unwrap();
     }
+    Ok(())
 }
