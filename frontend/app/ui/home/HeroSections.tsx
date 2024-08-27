@@ -24,7 +24,7 @@ export default function HeroSections() {
         <div className="mx-auto max-w-2xl py-32 sm:py-32 lg:py-16 z-10 relative">
           <div className="sm:mb-8 sm:flex sm:justify-center pb-4">
             <Image
-              className="h-24 w-auto -z-10 opacity-75"
+              className="h-28 w-auto -z-10 opacity-75"
               src="/assets/raccoon.png"
               alt="Logo company"
               width={2500}
@@ -34,7 +34,7 @@ export default function HeroSections() {
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
               Announcing our next round of funding.{" "}
-              <a href="#" className="font-semibold text-indigo-600">
+              <a href="https://github.com/EpitechMscProPromo2026/T-YEP-600-STG_2" className="font-semibold text-indigo-600">
                 <span className="absolute inset-0" aria-hidden="true" />
                 Read more <span aria-hidden="true">&rarr;</span>
               </a>
