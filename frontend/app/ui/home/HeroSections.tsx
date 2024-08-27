@@ -24,7 +24,7 @@ export default function HeroSections() {
         <div className="mx-auto max-w-2xl py-32 sm:py-32 lg:py-16 z-10 relative">
           <div className="sm:mb-8 sm:flex sm:justify-center pb-4">
             <Image
-              className="h-28 w-auto -z-10 opacity-75"
+              className="h-28 w-auto -z-10 "
               src="/assets/raccoon.png"
               alt="Logo company"
               width={2500}
