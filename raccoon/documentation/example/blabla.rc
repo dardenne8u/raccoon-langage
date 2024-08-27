@@ -1,20 +1,21 @@
- * @name Maths
- * @desc some basic operations
+ /*
+ @name Maths
+ @desc some basic operations
  */
 class Maths {
-    f add(a, b) :int {
-        result = a + b;
+    f add(a :int, b :int) :int {
+        return a + b;
     }
     
-    f subtract(a, b) :int {
-        result = a - b;
+    f subtract(a :int, b :int) :int {
+        return a - b;
     }
 
-    f multiply(a, b) :int {
-        result = a * b;
+    f multiply(a :int, b :int) :int {
+        return a * b;
     }
 
-    f divide(a, b) :int {
-        result = a / b;
+    f divide(a :int, b :int) :int {
+        return a / b;
     }
 }
