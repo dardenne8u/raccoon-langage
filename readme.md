@@ -26,8 +26,7 @@ Le site web de Raccoon, développé avec Next.js, fournit une présentation comp
 
 # Technologies Utilisées
 
-## Rust
-![Rust Logo](https://www.rust-lang.org/static/images/rust-logo-blk.svg)
-
-## Next.js
-![Next.js Logo](https://nextjs.org/static/favicon/favicon.ico)
+| Technologie | Logo |
+|-------------|------|
+| Rust        | ![Rust Logo](https://www.rust-lang.org/static/images/rust-logo-blk.svg) |
+| Next.js     | ![Next.js Logo](https://nextjs.org/static/favicon/favicon.ico) |
