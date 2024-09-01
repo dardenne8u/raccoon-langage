@@ -50,7 +50,10 @@ pub fn generate_html_from_json(
         // Process classes first
         for class in classes {
             if let Some(name) = class.get("name") {
-                html_output.push_str(&format!("<h1>Class: {}</h1>\n", name.as_str().unwrap_or("")));
+                html_output.push_str(&format!(
+                    "<h1>Class: {}</h1>\n",
+                    name.as_str().unwrap_or("")
+                ));
             }
             if let Some(desc) = class.get("desc") {
                 html_output.push_str(&format!(
@@ -63,7 +66,10 @@ pub fn generate_html_from_json(
         // Process functions after classes
         for function in functions {
             if let Some(name) = function.get("name") {
-                html_output.push_str(&format!("<h1>Function: {}</h1>\n", name.as_str().unwrap_or("")));
+                html_output.push_str(&format!(
+                    "<h1>Function: {}</h1>\n",
+                    name.as_str().unwrap_or("")
+                ));
             }
             if let Some(desc) = function.get("desc") {
                 html_output.push_str(&format!(
@@ -72,9 +78,9 @@ pub fn generate_html_from_json(
                 ));
             }
             if let Some(param) = function.get("param") {
-                html_output.push_str(
-                    &format!("<p><strong>Paramètres:</strong></p>\n<table>\n<tr><th>Paramètre</th></tr>\n")
-                );
+                html_output.push_str(&format!(
+                    "<p><strong>Paramètres:</strong></p>\n<table>\n<tr><th>Paramètre</th></tr>\n"
+                ));
                 if let Value::Array(params) = param {
                     for param in params {
                         html_output.push_str(&format!(
@@ -92,9 +98,10 @@ pub fn generate_html_from_json(
                 ));
             }
             if let Some(example) = function.get("example") {
+                let formatted_example = format_code(example.as_str().unwrap_or(""));
                 html_output.push_str(&format!(
-                    "<p>Exemple : <code>{}</code></p>\n",
-                    example.as_str().unwrap_or("")
+                    "<p>Exemple : <pre> <code id=code>{}</code></pre>\n",
+                    formatted_example
                 ));
             }
         }
@@ -133,4 +140,37 @@ pub fn write_html_in_file(
     file.write_all(html_output.as_bytes())?;
 
     Ok(())
+}
+
+fn format_code(input: &str) -> String {
+    let mut formatted = String::new();
+    let mut indentation_level = 0;
+    let indent = "    "; // 4 espaces pour chaque niveau d'indentation
+
+    for line in input.lines() {
+        for ch in line.chars() {
+            match ch {
+                '{' => {
+                    formatted.push_str("{\n");
+                    indentation_level += 1;
+                    formatted.push_str(&indent.repeat(indentation_level));
+                }
+                '}' => {
+                    formatted.push('\n');
+                    if indentation_level > 0 {
+                        indentation_level -= 1;
+                    }
+                    formatted.push_str(&indent.repeat(indentation_level));
+                    formatted.push('}');
+                }
+                _ => {
+                    formatted.push(ch);
+                }
+            }
+        }
+        formatted.push('\n');
+        formatted.push_str(&indent.repeat(indentation_level));
+    }
+
+    formatted
 }
