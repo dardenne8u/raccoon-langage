@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import MarkdownConverter from "../components/docMd";
+import MarkdownConverter from "../components/markdownConverter";
 import localFont from 'next/font/local'
 const Aquire = localFont({ src: '../../public/fonts/Aquire.woff2' });
 
@@ -58,6 +58,15 @@ export default function Docs() {
           >
             {">"} <p className={Aquire.className}>Menu</p>
           </label>
+          <div className="flex flex-row self-center text-center font-bold text-3xl m-6">
+            <p className={Aquire.className}>the Raccoon documentation</p>
+          </div>
+          <div className="flex text-center self-center">
+            <p className="px-16 ">
+              Raccoon is a modern, versatile programming language designed to provide developers with a powerful yet easy-to-use toolset.<br/>
+              Whether you're a seasoned developer or just starting out,<br/> 
+              Raccoon offers a range of features that make coding more efficient and enjoyable.</p>
+          </div>
           <div className="self-center">
             <MarkdownConverter />
           </div>

@@ -1,13 +1,18 @@
 "use client";
 
-import React from "react";
-import localFont from 'next/font/local'
-const Aquire = localFont({ src: '../../public/fonts/AquireBold.woff2' });
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
 
 export default function Start() {
+ 
   return (
-    <main className="flex w-full h-screen flex-col items-center p-5">
-      <p className={Aquire.className}>Start</p>
+    <main>
+       <Image
+            src="/assets/WIP.png"
+            alt="WIP"
+            width={2500}
+            height={2500}
+        />
     </main>
   );
 }

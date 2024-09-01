@@ -21,11 +21,20 @@ export default function HeroSections() {
             }}
           />
         </div>
-        <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56 z-10 relative">
+        <div className="mx-auto max-w-2xl py-32 sm:py-32 lg:py-16 z-10 relative">
+          <div className="sm:mb-8 sm:flex sm:justify-center pb-4">
+            <Image
+              className="h-28 w-auto -z-10 "
+              src="/assets/raccoon.png"
+              alt="Logo company"
+              width={2500}
+              height={2500}
+            />
+          </div>
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
               Announcing our next round of funding.{" "}
-              <a href="#" className="font-semibold text-indigo-600">
+              <a href="https://github.com/EpitechMscProPromo2026/T-YEP-600-STG_2" className="font-semibold text-indigo-600">
                 <span className="absolute inset-0" aria-hidden="true" />
                 Read more <span aria-hidden="true">&rarr;</span>
               </a>
@@ -35,13 +44,15 @@ export default function HeroSections() {
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
               <p className={Aquire.className}>
                 {" "}
-                Data to enrich your online business
+                Unleash the Power of Simplicity and Flexibility
               </p>
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-              Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui
-              lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat
-              fugiat aliqua.
+              Raccoon is a cutting-edge programming language designed to make
+              your coding experience more efficient, enjoyable, and powerful.
+              Whether you&apos;re a seasoned developer or just starting out,
+              Raccoon offers the tools and features you need to bring your ideas
+              to life.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <a

@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::fs;
 
 #[derive(PartialEq)]
 enum Statement {
@@ -7,8 +6,15 @@ enum Statement {
     Slash,
     MultiLineComment,
     EndMultiLineComment,
+    CheckLineReturn,
+    CheckIsFunction,
 }
-
+/*
+@name parse_comment
+@return Return the parsing comment.
+@desc A function used to parse the comment.
+@param content The content of the file.
+*/
 pub fn parse_comment(content: String) -> Vec<String> {
     let mut statement = Statement::Start;
     let mut comments = Vec::new();
@@ -38,27 +44,46 @@ pub fn parse_comment(content: String) -> Vec<String> {
             }
             Statement::EndMultiLineComment => {
                 if character == '/' {
-                    statement = Statement::Start;
-                    comments.push(current_comment.trim().to_string());
-                    current_comment.clear();
+                    statement = Statement::CheckLineReturn;
                 } else {
                     current_comment.push('*');
                     current_comment.push(character);
                     statement = Statement::MultiLineComment;
                 }
             }
+            Statement::CheckLineReturn => {
+                if character == '\n' {
+                    statement = Statement::CheckIsFunction;
+                } else if character == '\r' || character == ' ' {
+                } else {
+                    statement = Statement::Start;
+                }
+            }
+            Statement::CheckIsFunction => {
+                if character == ' ' {
+                    continue;
+                }
+
+                if character == 'f' {
+                    current_comment.insert(0, 'f');
+                    comments.push(current_comment.trim().to_string());
+                    current_comment.clear();
+                } else if character == 'c' {
+                    current_comment.insert(0, 'c');
+                    comments.push(current_comment.trim().to_string());
+                    current_comment.clear();
+                }
+                statement = Statement::Start;
+            }
         }
     }
     comments
 }
-
-pub fn get_file_content(file_name: &str) -> String {
-    fs::read_to_string(file_name).expect("File not read")
-}
-
 /*
-@param comments: A vector of comments extracted from the source code.
-@return: A JSON string representing the comments.
+@name generate_json
+@return A JSON string representing the comments.
+@desc A vector of comments extracted from the source code.
+@param A vector of strings containing the comments.
 */
 pub fn generate_json(comments: Vec<String>) -> String {
     let mut json: String = String::from("[\n");
@@ -76,8 +101,20 @@ pub fn generate_json(comments: Vec<String>) -> String {
         // A hashmap to store the contents of the tags.
         let mut tag_map: HashMap<String, Vec<String>> = HashMap::new();
 
+        // Determine if it's a function or a class.
+        let comment_type = if comment.starts_with("f") {
+            "function"
+        } else if comment.starts_with("c") {
+            "class"
+        } else {
+            "unknown"
+        };
+
+        // Remove the first line (which contains the 'f' or 'c') from the comment.
+        let lines: Vec<&str> = comment.lines().skip(1).collect();
+
         // Iterate over each line of the comment.
-        for line in comment.lines() {
+        for line in lines {
             let trimmed_line: &str = line.trim(); // Remove leading and trailing spaces.
 
             // Check if the line starts with one of the tags.
@@ -110,6 +147,9 @@ pub fn generate_json(comments: Vec<String>) -> String {
             entry.push(current_content.trim().replace('\"', "\\\""));
         }
 
+        // Include the type of the comment (function or class).
+        comment_json.push_str(&format!("    \"type\": \"{}\",\n", comment_type));
+
         // Build the JSON for each tag and its content.
         for (tag, contents) in tag_map.iter() {
             if !first {
@@ -141,5 +181,6 @@ pub fn generate_json(comments: Vec<String>) -> String {
 
     // Add a closing bracket and return the JSON string.
     json.push_str("\n]");
+    println!("{}", json);
     json
 }

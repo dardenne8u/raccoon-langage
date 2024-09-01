@@ -108,8 +108,8 @@ switch(variable:type) {
 			return
 		}
 	valeur_rechercher => {
-		...
-		return
+			...
+			return
 		}
 	default => 0 // ça return directement 0
 }

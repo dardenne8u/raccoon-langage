@@ -1,0 +1,21 @@
+/*
+@name getName
+@desc function to get name
+@return name
+@example 
+f getName () {
+  if (1 == 1) {
+    coucou
+  }
+}
+*/
+f getName () {
+  
+}
+
+/*
+@name setName
+@desc function to set name
+@param name
+*/
+f

@@ -1,0 +1,50 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="index.css">
+                <script src="script.js" defer></script>
+                <title>Document</title>
+            </head> 
+            <body>
+                <div class="sidenav">
+                    <a href="index.html" style="text-align: center;">
+                        <img src="../public/assets/raccoon-local.png" alt="raccoon" width="90px" />
+                        <img src="../public/assets/companyName.png" alt="raccoon" width="100px" />
+                    </a>
+                    <ul class="ul"><li><a href="#" onclick="loadContent('blabla.html')">blabla</a></li>
+<li><a href="#" onclick="loadContent('test.html')">test</a></li>
+
+                    </ul>
+                </div>
+                <div id="main-content" class="main">
+                    <input type="text" id="search-bar" placeholder="Search..." onkeyup="searchFunction()">
+
+                <div id="blabla.html">
+<h1>Class: Maths</h1>
+<p><strong>Description:</strong> some basic operations</p>
+</div>
+<div id="test.html">
+<h1>Function: getName</h1>
+<p><strong>Description:</strong> function to get name</p>
+<p><strong>Retour:</strong> name</p>
+<p>Exemple : <pre> <code id=code>f getName () {
+     if (1 == 1) {
+         coucou 
+    } 
+}
+</code></pre>
+<h1>Function: setName</h1>
+<p><strong>Description:</strong> function to set name</p>
+<p><strong>Paramètres:</strong></p>
+<table>
+<tr><th>Paramètre</th></tr>
+<tr><td>name</td></tr>
+</table>
+</div>
+
+                </div>
+            </body>
+        </html>
